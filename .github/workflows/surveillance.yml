@@ -1,0 +1,44 @@
+name: Surveillance du site
+
+on:
+  schedule:
+    - cron: '15 5 * * *'   # chaque matin vers 6 h 15, heure de Paris
+  workflow_dispatch:       # bouton "Run workflow" pour lancer un contrôle tout de suite
+
+permissions:
+  contents: read
+
+concurrency:
+  group: surveillance
+  cancel-in-progress: false
+
+jobs:
+  controler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Contrôler le site, le backend, le dashboard et les articles
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          CRONJOB_API_KEY: ${{ secrets.CRONJOB_API_KEY }}
+        run: node scripts/surveillance.mjs
+
+      - name: Résumé
+        if: always()
+        run: '[ -f rapport.md ] && cat rapport.md >> "$GITHUB_STEP_SUMMARY" || true'
+
+      - name: Conserver le rapport
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport
+          path: |
+            rapport.json
+            rapport.md
+          retention-days: 30

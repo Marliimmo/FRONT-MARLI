@@ -1,0 +1,25 @@
+name: Anti-veille du backend
+
+# Réveille le backend Render (offre gratuite, mis en veille après 15 minutes sans visite).
+# Complète le ping de cron-job.org, qui se désactive tout seul après trop d'échecs.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Réveiller le backend
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 90 https://marli-backend.onrender.com/health || true)
+            echo "Essai $i : $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "::warning::Backend injoignable (dernier code : $code). La surveillance du matin s'en occupe."
