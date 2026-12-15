@@ -133,6 +133,14 @@ async function verifierSite(enVente) {
     }
   }
   try {
+    const r = await demander(`${SITE}/biens/biens.json`)
+    const copie = await r.json()
+    if (!Array.isArray(copie) || !copie.length) erreurs.push('La copie des biens (/biens/biens.json) est vide : les pages des biens attendront le backend.')
+    else infos.push(`Copie des biens servie par Vercel : ${copie.length} biens.`)
+  } catch (e) {
+    erreurs.push(`La copie des biens (/biens/biens.json) est illisible (${e.message}) : les pages des biens attendront le backend.`)
+  }
+  try {
     const r = await demander(DASHBOARD)
     if (!r.ok) erreurs.push(`Le dashboard répond ${r.status}.`)
   } catch (e) {
