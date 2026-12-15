@@ -8,6 +8,7 @@ import Apparition from '../../components/Refonte/Apparition'
 import { resumeBien } from '../../components/Refonte/CarteBien'
 import FormVendreOuRecherche from '../../components/FormVendreOuRecherche/FormVendreOuRecherche'
 import { imageUrl } from '../../utils/images'
+import { suivreBiens } from '../../utils/donnees'
 
 const CRITERES = [
   'Chaque bien est unique : sa valeur dépend de plusieurs variables.',
@@ -40,22 +41,13 @@ const ETAPES = [
 function Vendre() {
   const [vendus, setVendus] = useState([])
 
-  useEffect(() => {
-    const charger = async () => {
-      try {
-        const reponse = await fetch(
-          `${process.env.REACT_APP_API_URL}/bien/all-biens?status=vendu&triPar=decroissant&pageSize=6`,
-        )
-        if (reponse.ok) {
-          const resultat = await reponse.json()
-          setVendus((resultat.biens || []).slice(0, 6))
-        }
-      } catch (e) {
-        // la section reste simplement masquée
-      }
-    }
-    charger()
-  }, [])
+  useEffect(
+    () =>
+      suivreBiens((liste) => {
+        setVendus(liste.filter((b) => b.status === 'vendu').slice(0, 6))
+      }),
+    [],
+  )
 
   return (
     <>

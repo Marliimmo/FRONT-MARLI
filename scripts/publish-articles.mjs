@@ -321,7 +321,10 @@ async function syncBiens() {
   };
   if (!DRY) fs.mkdirSync(BIENS_DIR, { recursive: true });
   // Une fiche = public/biens/<REF>/index.html (servie aux robots IA à l'adresse /bien/<REF>)
-  const attendus = new Set(['index.html']);
+  // Copie des données des biens servie par Vercel : le site l'affiche aussitôt,
+  // sans attendre le réveil du backend Render (jusqu'à une minute en offre gratuite).
+  const attendus = new Set(['index.html', 'biens.json']);
+  ecrire('biens.json', JSON.stringify(publics) + '\n');
   for (const b of publics) {
     const dossier = String(b.ref).replace(/[^\w.-]/g, '_');
     attendus.add(dossier);

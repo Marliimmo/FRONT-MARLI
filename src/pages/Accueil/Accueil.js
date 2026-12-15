@@ -15,6 +15,7 @@ import CardAddReview from '../../components/CardAddReview/CardAddReview'
 import Apparition from '../../components/Refonte/Apparition'
 import MachineAEcrire from '../../components/Refonte/MachineAEcrire'
 import CarteBien from '../../components/Refonte/CarteBien'
+import { suivreBiens } from '../../utils/donnees'
 
 const SERVICES = [
   {
@@ -62,19 +63,9 @@ function Accueil() {
   const [avisEnvoye, setAvisEnvoye] = useState(false)
 
   useEffect(() => {
-    const chargerBiens = async () => {
-      try {
-        const reponse = await fetch(
-          `${process.env.REACT_APP_API_URL}/bien/all-biens?status=disponible&triPar=croissant&pageSize=3`,
-        )
-        if (reponse.ok) {
-          const resultat = await reponse.json()
-          setBiens((resultat.biens || []).slice(0, 3))
-        }
-      } catch (e) {
-        // en cas d'erreur réseau, la section reste simplement vide
-      }
-    }
+    const arreter = suivreBiens((liste) => {
+      setBiens(liste.filter((b) => b.status === 'disponible').slice(0, 3))
+    })
     const chargerAvis = async () => {
       try {
         const reponse = await fetch(`${process.env.REACT_APP_API_URL}/user/reviews`)
@@ -86,8 +77,8 @@ function Accueil() {
         // idem
       }
     }
-    chargerBiens()
     chargerAvis()
+    return arreter
   }, [])
 
   // Les avis défilent seuls, un à la fois

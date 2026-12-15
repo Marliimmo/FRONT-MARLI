@@ -9,6 +9,7 @@ import CarteBien, { resumeBien } from '../../components/Refonte/CarteBien'
 import BlocSerie from '../../components/Refonte/BlocSerie'
 import { regrouper } from '../../components/Refonte/series'
 import { imageUrl } from '../../utils/images'
+import { suivreBiens } from '../../utils/donnees'
 
 const ONGLETS = [
   { id: 'tous', label: 'Tous les biens' },
@@ -31,23 +32,17 @@ function Acheter() {
   const [onglet, setOnglet] = useState('tous')
   const [tousLesVendus, setTousLesVendus] = useState(false)
 
-  useEffect(() => {
-    const charger = async () => {
-      try {
-        const reponse = await fetch(
-          `${process.env.REACT_APP_API_URL}/bien/all-biens?filter&triPar=croissant&page=1&pageSize=200`,
-        )
-        if (reponse.ok) {
-          const resultat = await reponse.json()
-          setBiens(resultat.biens || [])
-        }
-      } catch (e) {
-        // serveur indisponible : la page affiche simplement le message d'attente
-      }
-      setChargement(false)
-    }
-    charger()
-  }, [])
+  useEffect(
+    () =>
+      suivreBiens(
+        (liste) => {
+          setBiens(liste)
+          setChargement(false)
+        },
+        () => setChargement(false),
+      ),
+    [],
+  )
 
   const { elements, vendus } = useMemo(() => {
     const enVente = biens.filter((b) => b.status === 'disponible' || b.status === 'sous-compromis')

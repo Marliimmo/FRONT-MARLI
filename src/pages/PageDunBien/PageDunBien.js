@@ -8,6 +8,7 @@ import Apparition from '../../components/Refonte/Apparition'
 import Visionneuse from '../../components/Refonte/Visionneuse'
 import BlocSerie from '../../components/Refonte/BlocSerie'
 import { cleSerie, racineSerie, trierSerie } from '../../components/Refonte/series'
+import { bienDeLaCopie, suivreBiens } from '../../utils/donnees'
 
 const TELEPHONE = '06 88 74 06 21'
 const TELEPHONE_LIEN = 'tel:+33688740621'
@@ -68,36 +69,37 @@ function PageDunBien() {
     setBien(null)
     window.scrollTo(0, 0)
 
+    let trouveDansLaCopie = false
+    // la copie servie par Vercel : le bien s'affiche aussitôt
+    bienDeLaCopie(reference).then((b) => {
+      if (actif && b) {
+        trouveDansLaCopie = true
+        setBien((actuel) => actuel || b)
+        setChargement(false)
+      }
+    })
+    // puis la fiche à jour depuis le backend (qui peut mettre un moment à se réveiller)
     const charger = async () => {
       try {
         const reponse = await fetch(`${process.env.REACT_APP_API_URL}/bien/get-one?ref=${reference}`)
         if (reponse.ok) {
           const resultat = await reponse.json()
-          if (actif) setBien(resultat && resultat.ref ? resultat : null)
+          if (actif && resultat && resultat.ref) setBien(resultat)
+          else if (actif && !trouveDansLaCopie) setBien(null)
         }
       } catch (e) {
-        // bien introuvable ou serveur indisponible
+        // serveur indisponible : on garde la copie si elle existe
       }
       if (actif) setChargement(false)
     }
-    // tous les biens : pour retrouver ceux de la même série et en proposer d'autres
-    const chargerAutres = async () => {
-      try {
-        const reponse = await fetch(
-          `${process.env.REACT_APP_API_URL}/bien/all-biens?filter&triPar=croissant&page=1&pageSize=200`,
-        )
-        if (reponse.ok) {
-          const resultat = await reponse.json()
-          if (actif) setTousLesBiens(resultat.biens || [])
-        }
-      } catch (e) {
-        // idem
-      }
-    }
     charger()
-    chargerAutres()
+    // tous les biens : pour retrouver ceux de la même série et en proposer d'autres
+    const arreter = suivreBiens((liste) => {
+      if (actif) setTousLesBiens(liste)
+    })
     return () => {
       actif = false
+      arreter()
     }
   }, [reference])
 
