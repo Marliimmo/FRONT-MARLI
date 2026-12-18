@@ -24,10 +24,12 @@ function Footer() {
 
           <div className={styles.colonne}>
             <span className='etiquette'>Nos secteurs</span>
-            <span>Besançon et le Grand Besançon</span>
-            <span>Doubs et Haut-Doubs</span>
-            <span>Haute-Saône</span>
-            <span>Jura, jusqu’à Lons-le-Saunier</span>
+            {/* pages de référencement local, en HTML statique : liens classiques (rechargement complet) */}
+            <a href='/immobilier/besancon'>Besançon et le Grand Besançon</a>
+            <a href='/immobilier/maiche-haut-doubs'>Maîche et le Haut-Doubs</a>
+            <a href='/immobilier/doubs'>Tout le Doubs</a>
+            <a href='/immobilier/haute-saone'>Haute-Saône</a>
+            <a href='/immobilier/jura'>Jura, jusqu’à Lons-le-Saunier</a>
           </div>
 
           <div className={styles.colonne}>

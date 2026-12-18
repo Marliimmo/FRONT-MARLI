@@ -7,6 +7,7 @@
 // Un article est publié quand sa date de publication est atteinte. Un article modifié dans le
 // dashboard est régénéré ; un article supprimé du dashboard est retiré du site.
 // Options : --dry-run (ne rien écrire), --force (ignorer les dates), --sitemap (régénérer le sitemap).
+import { SECTEURS, pageSecteur } from './secteurs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -124,6 +125,15 @@ function updateSitemap(index, biens = null) {
   if (!xml.includes(`${SITE}/honoraires</loc>`)) {
     xml = xml.replace('</urlset>', `  <url>\n    <loc>${SITE}/honoraires</loc>\n    <changefreq>yearly</changefreq>\n    <priority>0.5</priority>\n  </url>\n</urlset>`);
   }
+  // pages des secteurs (référencement local)
+  xml = xml.replace(/\s*<url>\s*<loc>[^<]*\/immobilier\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
+  const entriesSecteurs = SECTEURS.map((s) => `
+  <url>
+    <loc>${SITE}/immobilier/${s.slug}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>`).join('');
+  xml = xml.replace('</urlset>', `${entriesSecteurs}\n</urlset>`);
   if (biens) { // fiches des biens (si l'API a répondu ; sinon on garde celles déjà présentes)
     xml = xml.replace(/\s*<url>\s*<loc>[^<]*\/bien\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
     const entriesBiens = biens.map((b) => `
@@ -334,6 +344,16 @@ async function syncBiens() {
   ecrire('index.html', pageListe(publics));
   if (fs.existsSync(BIENS_DIR)) for (const f of fs.readdirSync(BIENS_DIR)) {
     if (!attendus.has(f)) { if (!DRY) fs.rmSync(path.join(BIENS_DIR, f), { recursive: true, force: true }); changed++; }
+  }
+  // Pages de référencement local par secteur : public/immobilier/<secteur>/index.html
+  const SECTEURS_DIR = path.join(ROOT, 'public/immobilier');
+  for (const s of SECTEURS) {
+    const dossier = path.join(SECTEURS_DIR, s.slug);
+    const f = path.join(dossier, 'index.html');
+    const contenu = pageSecteur(s, publics);
+    if (fs.existsSync(f) && fs.readFileSync(f, 'utf8') === contenu) continue;
+    if (!DRY) { fs.mkdirSync(dossier, { recursive: true }); fs.writeFileSync(f, contenu); }
+    changed++;
   }
   log(`Fiches des biens : ${publics.length} bien(s), ${changed} fichier(s) modifié(s).`);
   return { biens: publics, changed };

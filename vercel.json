@@ -18,7 +18,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|anthropic-ai|PerplexityBot|Perplexity-User|Applebot|MistralAI-User|bingbot|CCBot|meta-externalagent|Amazonbot|DuckAssistBot|YouBot).*"
+          "value": ".*(Googlebot|GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|anthropic-ai|PerplexityBot|Perplexity-User|Applebot|MistralAI-User|bingbot|CCBot|meta-externalagent|Amazonbot|DuckAssistBot|YouBot).*"
         }
       ],
       "destination": "/biens/:ref/index.html"
@@ -29,10 +29,14 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|anthropic-ai|PerplexityBot|Perplexity-User|Applebot|MistralAI-User|bingbot|CCBot|meta-externalagent|Amazonbot|DuckAssistBot|YouBot).*"
+          "value": ".*(Googlebot|GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|anthropic-ai|PerplexityBot|Perplexity-User|Applebot|MistralAI-User|bingbot|CCBot|meta-externalagent|Amazonbot|DuckAssistBot|YouBot).*"
         }
       ],
       "destination": "/biens/index.html"
+    },
+    {
+      "source": "/immobilier/:secteur",
+      "destination": "/immobilier/:secteur/index.html"
     },
     {
       "source": "/articles/:file",
