@@ -34,6 +34,8 @@ function Footer() {
 
           <div className={styles.colonne}>
             <span className='etiquette'>Infos utiles</span>
+            <a href='/immobilier/estimation-besancon'>Estimation offerte</a>
+            <a href='/immobilier/biens-vendus'>Nos biens vendus</a>
             <Link to='/honoraires'>Nos honoraires</Link>
             <Link to='/a-propos'>L’agence</Link>
             <Link to='/nous-contacter'>Nous contacter</Link>

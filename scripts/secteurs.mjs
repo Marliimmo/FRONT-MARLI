@@ -165,6 +165,23 @@ const STYLE = `<style>
   .secteurs { display: flex; flex-wrap: wrap; gap: 10px 26px; }
   footer { padding: 48px 6%; background: #000; font-size: 14px; color: #A8A8A8; }
   footer a { color: #fff; }
+  form { max-width: 760px; }
+  label { display: block; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #A8A8A8; }
+  input, select, textarea { width: 100%; margin: 6px 0 30px; padding: 12px 0; border: 0; border-bottom: 1px solid #3A3A3A; background: transparent; color: #fff; font: 300 16px 'Montserrat', sans-serif; outline: none; }
+  input:focus, select:focus, textarea:focus { border-bottom-color: #fff; }
+  select option { color: #000; }
+  textarea { min-height: 100px; resize: vertical; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  button.bouton { cursor: pointer; font-family: 'Jost', sans-serif; }
+  .retour { margin-top: 18px; padding: 12px 16px; background: #2A2A2A; border-left: 2px solid #C9824F; color: #fff; }
+  ol.etapes { counter-reset: e; list-style: none; padding: 0; max-width: 860px; }
+  ol.etapes li { counter-increment: e; position: relative; padding: 0 0 26px 64px; }
+  ol.etapes li::before { content: counter(e); position: absolute; left: 0; top: -4px; width: 42px; height: 42px; border: 1px solid #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; }
+  ol.etapes strong { color: #fff; font-weight: 400; display: block; }
+  .chiffres { display: flex; flex-wrap: wrap; gap: 24px 56px; margin: 8px 0 28px; }
+  .chiffres div { display: flex; flex-direction: column; }
+  .chiffres strong { color: #fff; font-weight: 300; font-size: 44px; line-height: 1.1; }
+  @media (max-width: 750px) { .deux { grid-template-columns: 1fr; } }
   @media (max-width: 750px) { header nav { display: none; } section { padding: 56px 6%; } }
 </style>`;
 
@@ -180,59 +197,53 @@ const carte = (b) => {
       </a>`;
 };
 
-export function pageSecteur(s, biens) {
-  const url = `${SITE}/immobilier/${s.slug}`;
-  const duSecteur = biens.filter(s.filtre);
-  const enVente = duSecteur.filter((b) => b.status === 'disponible' || b.status === 'sous-compromis');
-  const vendus = duSecteur.filter((b) => b.status === 'vendu');
-  const image = s.image || photoUrl(premierePhoto((enVente[0] || vendus[0] || {})._medias), 1600) || `${SITE}/immobilier/besancon.jpg`;
-  const autres = SECTEURS.filter((x) => x.slug !== s.slug);
-  const ld = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Marli Immobilier', item: SITE },
-        { '@type': 'ListItem', position: 2, name: `Immobilier ${s.court}`, item: url },
-      ],
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: `Biens à vendre : ${s.nom}`,
-      itemListElement: enVente.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/bien/${encodeURIComponent(b.ref)}`, name: b.title })),
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: s.faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })),
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'RealEstateAgent',
-      name: 'Marli Immobilier',
-      url: SITE,
-      telephone: '+33688740621',
-      address: { '@type': 'PostalAddress', streetAddress: '7 rue Henri Weil', postalCode: '25000', addressLocality: 'Besançon', addressCountry: 'FR' },
-      areaServed: s.nom.replace(/^(le|la) /, ''),
-    },
-  ];
-  const vendusTexte = vendus.length > 1 ? `${vendus.length} biens déjà vendus par Marli Immobilier dans ce secteur` : 'Déjà vendus par Marli Immobilier';
 
+// ---------- Pages pour les vendeurs : biens vendus et estimation
+export const PAGES_VENDEURS = [
+  { slug: 'biens-vendus' },
+  { slug: 'estimation-besancon', secteur: 'besancon', ville: 'Besançon', zone: 'à Besançon et dans le Grand Besançon' },
+  { slug: 'estimation-maiche', secteur: 'maiche-haut-doubs', ville: 'Maîche', zone: 'à Maîche et dans le Haut-Doubs' },
+];
+
+const ENTETE = `<header>
+    <a class="marque" href="${SITE}/"><img src="/images/marli-logo.png" alt="Marli Immobilier"><span>Passeur d’histoires<br>immobilières</span></a>
+    <nav>
+      <a href="${SITE}/acheter">Acheter</a>
+      <a href="${SITE}/vendre">Vendre</a>
+      <a href="${SITE}/immobilier/biens-vendus">Biens vendus</a>
+      <a href="${SITE}/avis-de-recherche">Avis de recherche</a>
+      <a href="${SITE}/a-propos">L’agence</a>
+      <a href="${SITE}/nous-contacter">Contact</a>
+    </nav>
+  </header>`;
+
+const PIED = `<footer>
+    <p class="etiquette">Marli Immobilier près de chez vous</p>
+    <div class="secteurs">
+      ${SECTEURS.map((x) => `<a href="${SITE}/immobilier/${x.slug}">Immobilier ${esc(x.court)}</a>`).join('\n      ')}
+      <a href="${SITE}/immobilier/estimation-besancon">Estimation à Besançon</a>
+      <a href="${SITE}/immobilier/estimation-maiche">Estimation à Maîche</a>
+      <a href="${SITE}/immobilier/biens-vendus">Nos biens vendus</a>
+    </div>
+    <p>Marli Immobilier, passeur d’histoires immobilières · 7 rue Henri Weil, 25000 Besançon · <a href="${TEL_LIEN}">${TEL}</a> · <a href="mailto:contact@marli-immobilier.com">contact@marli-immobilier.com</a></p>
+    <p><a href="${SITE}/honoraires">Honoraires</a> · <a href="${SITE}/mentions-legales">Mentions légales</a></p>
+  </footer>`;
+
+function gabarit({ url, title, description, h1, etiquette, accroche, image, ld, corps, script = '' }) {
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${esc(s.title)}</title>
-  <meta name="description" content="${esc(s.description)}">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${url}">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Marli Immobilier">
-  <meta property="og:title" content="${esc(s.h1)}">
-  <meta property="og:description" content="${esc(s.description)}">
+  <meta property="og:title" content="${esc(h1)}">
+  <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${esc(image)}">
   <link rel="icon" href="/favicon.ico">
@@ -246,27 +257,78 @@ ${JSON.stringify(ld, null, 2)}
   </script>
 </head>
 <body>
-  <header>
-    <a class="marque" href="${SITE}/"><img src="/images/marli-logo.png" alt="Marli Immobilier"><span>Passeur d’histoires<br>immobilières</span></a>
-    <nav>
-      <a href="${SITE}/acheter">Acheter</a>
-      <a href="${SITE}/vendre">Vendre</a>
-      <a href="${SITE}/avis-de-recherche">Avis de recherche</a>
-      <a href="${SITE}/a-propos">L’agence</a>
-      <a href="${SITE}/nous-contacter">Contact</a>
-    </nav>
-  </header>
+  ${ENTETE}
 
   <div class="hero">
     <img src="${esc(image)}" alt="">
     <div class="texte">
-      <span class="etiquette">Marli Immobilier · ${esc(s.court)}</span>
-      <h1>${esc(s.h1)}</h1>
-      <p>${esc(s.accroche)}</p>
+      <span class="etiquette">${esc(etiquette)}</span>
+      <h1>${esc(h1)}</h1>
+      <p>${esc(accroche)}</p>
     </div>
   </div>
 
-  <section>
+  ${corps}
+
+  ${PIED}
+  ${script}
+</body>
+</html>
+`;
+}
+
+const fil = (url, nom) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Marli Immobilier', item: SITE },
+    { '@type': 'ListItem', position: 2, name: nom, item: url },
+  ],
+});
+const agence = (zone) => ({
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: 'Marli Immobilier',
+  url: SITE,
+  telephone: '+33688740621',
+  address: { '@type': 'PostalAddress', streetAddress: '7 rue Henri Weil', postalCode: '25000', addressLocality: 'Besançon', addressCountry: 'FR' },
+  areaServed: zone,
+});
+const faqLd = (faq) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })),
+});
+const blocFaq = (faq) => `<section>
+    <div class="lecture">
+      <span class="etiquette">Questions fréquentes</span>
+      <h2>Vos questions, nos réponses</h2>
+      ${faq.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n      ')}
+    </div>
+  </section>`;
+const grandePhoto = (u) => (u && u.includes('res.cloudinary.com') ? u.replace('/upload/', '/upload/f_auto,q_auto,c_limit,w_1800/') : u);
+const imageDe = (liste, defaut) => grandePhoto(premierePhoto((liste.find((b) => premierePhoto(b._medias)) || {})._medias)) || defaut;
+
+export function pageSecteur(s, biens) {
+  const url = `${SITE}/immobilier/${s.slug}`;
+  const duSecteur = biens.filter(s.filtre);
+  const enVente = duSecteur.filter((b) => b.status === 'disponible' || b.status === 'sous-compromis');
+  const vendus = duSecteur.filter((b) => b.status === 'vendu');
+  const image = s.image || imageDe([...enVente, ...vendus], `${SITE}/immobilier/besancon.jpg`);
+  const ld = [
+    fil(url, `Immobilier ${s.court}`),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: `Biens à vendre : ${s.nom}`,
+      itemListElement: enVente.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/bien/${encodeURIComponent(b.ref)}`, name: b.title })),
+    },
+    faqLd(s.faq),
+    agence(s.nom.replace(/^(le|la) /, '')),
+  ];
+  const vendusTexte = vendus.length > 1 ? `${vendus.length} biens déjà vendus par Marli Immobilier dans ce secteur` : 'Déjà vendus par Marli Immobilier';
+  const estimation = PAGES_VENDEURS.find((p) => p.secteur === s.slug);
+  const corps = `<section>
     <div class="lecture">
       ${s.texte.map((p) => `<p>${esc(p)}</p>`).join('\n      ')}
     </div>
@@ -290,6 +352,7 @@ ${JSON.stringify(ld, null, 2)}
     <div class="grille">
       ${vendus.slice(0, 8).map(carte).join('\n      ')}
     </div>
+    <div class="boutons"><a class="bouton" href="${SITE}/immobilier/biens-vendus">Tous nos biens vendus</a></div>
   </section>` : ''}
 
   <section>
@@ -298,29 +361,196 @@ ${JSON.stringify(ld, null, 2)}
       <h2>Une estimation au prix juste, offerte</h2>
       <p>Néné Mar visite votre bien, l’estime à partir des ventes récentes du secteur et vous explique comment elle le présentera. Une seule interlocutrice, de l’estimation à la signature chez le notaire.</p>
       <div class="boutons">
-        <a class="bouton plein" href="${SITE}/vendre">Faire estimer mon bien</a>
+        <a class="bouton plein" href="${estimation ? `${SITE}/immobilier/${estimation.slug}` : `${SITE}/vendre`}">Faire estimer mon bien</a>
         <a class="bouton" href="${TEL_LIEN}">${TEL}</a>
       </div>
     </div>
   </section>
 
-  <section>
+  ${blocFaq(s.faq)}`;
+  return gabarit({ url, title: s.title, description: s.description, h1: s.h1, etiquette: `Marli Immobilier · ${s.court}`, accroche: s.accroche, image, ld, corps });
+}
+
+// ---------- Nos biens vendus, par secteur
+const DANS = {
+  besancon: 'à Besançon et dans le Grand Besançon',
+  'maiche-haut-doubs': 'à Maîche et dans le Haut-Doubs',
+  'haute-saone': 'en Haute-Saône',
+  jura: 'dans le Jura',
+};
+export function pageVendus(biens) {
+  const url = `${SITE}/immobilier/biens-vendus`;
+  const vendus = biens.filter((b) => b.status === 'vendu');
+  const deja = new Set();
+  const groupes = [];
+  for (const s of SECTEURS.filter((x) => x.slug !== 'doubs')) {
+    const liste = vendus.filter((b) => !deja.has(b.ref) && s.filtre(b));
+    liste.forEach((b) => deja.add(b.ref));
+    if (liste.length) groupes.push({ nom: s.nom, court: s.court, slug: s.slug, liste });
+  }
+  const reste = vendus.filter((b) => !deja.has(b.ref));
+  if (reste.length) groupes.push({ nom: 'ailleurs en Franche-Comté', court: 'Franche-Comté', slug: 'ailleurs', liste: reste });
+  const types = (re) => vendus.filter((b) => re.test(norm(b.caracteristiques))).length;
+  const nbApparts = types(/^\s*appartement/);
+  const nbMaisons = types(/^\s*maison/);
+  const image = imageDe(vendus, `${SITE}/immobilier/besancon.jpg`);
+  const faq = [
+    ['Pourquoi publier les biens vendus ?', 'Parce qu’une vente réussie est la meilleure preuve de savoir-faire. Chaque bien présenté ici a été estimé, raconté, visité et vendu avec Marli Immobilier.'],
+    ['Mon bien ressemble à l’un de ceux-ci, combien vaut-il ?', 'Demandez une estimation : elle est offerte et sans engagement. Néné Mar s’appuie sur les ventes comparables du secteur, dont celles de l’agence.'],
+  ];
+  const ld = [
+    fil(url, 'Nos biens vendus'),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Biens vendus par Marli Immobilier',
+      numberOfItems: vendus.length,
+      itemListElement: vendus.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/bien/${encodeURIComponent(b.ref)}`, name: b.title })),
+    },
+    faqLd(faq),
+    agence('Franche-Comté'),
+  ];
+  const corps = `<section>
     <div class="lecture">
-      <span class="etiquette">Questions fréquentes</span>
-      <h2>Vos questions, nos réponses</h2>
-      ${s.faq.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('\n      ')}
+      <div class="chiffres">
+        <div><strong>${vendus.length}</strong><span class="etiquette">biens vendus</span></div>
+        ${nbApparts ? `<div><strong>${nbApparts}</strong><span class="etiquette">appartements</span></div>` : ''}
+        ${nbMaisons ? `<div><strong>${nbMaisons}</strong><span class="etiquette">maisons</span></div>` : ''}
+      </div>
+      <p>Appartements du centre de Besançon, maisons de famille, immeubles de rapport à Maîche et à Gray, locaux commerciaux : chaque bien ci-dessous a trouvé ses nouveaux propriétaires avec Marli Immobilier. Tous ont été présentés de la même façon, par leur histoire, avec des photos soignées et une seule interlocutrice du début à la fin.</p>
+      <div class="boutons">
+        <a class="bouton plein" href="${SITE}/immobilier/estimation-besancon">Faire estimer mon bien</a>
+        <a class="bouton" href="${TEL_LIEN}">${TEL}</a>
+      </div>
     </div>
   </section>
 
-  <footer>
-    <p class="etiquette">Nos autres secteurs</p>
-    <div class="secteurs">
-      ${autres.map((x) => `<a href="${SITE}/immobilier/${x.slug}">Immobilier ${esc(x.court)}</a>`).join('\n      ')}
+  ${groupes.map((g) => `<section class="vendus">
+    <span class="etiquette">${g.liste.length} bien${g.liste.length > 1 ? 's' : ''} vendu${g.liste.length > 1 ? 's' : ''}</span>
+    <h2>Vendus ${esc(DANS[g.slug] || 'ailleurs en Franche-Comté')}</h2>
+    <div class="grille">
+      ${g.liste.map(carte).join('\n      ')}
     </div>
-    <p>Marli Immobilier, passeur d’histoires immobilières · 7 rue Henri Weil, 25000 Besançon · <a href="${TEL_LIEN}">${TEL}</a> · <a href="mailto:contact@marli-immobilier.com">contact@marli-immobilier.com</a></p>
-    <p><a href="${SITE}/honoraires">Honoraires</a> · <a href="${SITE}/mentions-legales">Mentions légales</a></p>
-  </footer>
-</body>
-</html>
-`;
+  </section>`).join('\n\n  ')}
+
+  ${blocFaq(faq)}`;
+  return gabarit({
+    url,
+    title: `Nos ${vendus.length} biens vendus à Besançon, Maîche et en Franche-Comté | Marli Immobilier`,
+    description: `${vendus.length} appartements, maisons et immeubles vendus par Marli Immobilier à Besançon, Maîche, Gray et en Franche-Comté. Découvrez leurs histoires et faites estimer votre bien.`,
+    h1: 'Nos biens vendus',
+    etiquette: 'Les histoires déjà écrites',
+    accroche: 'Chaque vente est une histoire qui se transmet. Voici celles que nous avons déjà écrites.',
+    image,
+    ld,
+    corps,
+  });
+}
+
+// ---------- Estimation, par ville
+export function pageEstimation(p, biens) {
+  const s = SECTEURS.find((x) => x.slug === p.secteur);
+  const url = `${SITE}/immobilier/${p.slug}`;
+  const vendus = biens.filter((b) => b.status === 'vendu' && s.filtre(b));
+  const image = s.image || imageDe(vendus, `${SITE}/immobilier/besancon.jpg`);
+  const faq = [
+    [`Combien coûte une estimation à ${p.ville} ?`, 'Rien. L’estimation est offerte et sans engagement de votre part.'],
+    ['Combien de temps faut-il ?', 'Une visite d’une heure environ, puis Néné Mar vous remet son estimation argumentée sous quelques jours.'],
+    ['Quelle différence avec une expertise ?', 'Un agent immobilier donne un avis de valeur, fondé sur le marché et les ventes comparables, pour fixer le bon prix de mise en vente. Une expertise, demandée par exemple pour une succession ou un divorce, est réalisée par un expert immobilier et donne lieu à un rapport plus formel.'],
+    ['Quels documents préparer ?', 'Si vous les avez : le titre de propriété, le dernier avis de taxe foncière, les diagnostics, les plans, et pour un appartement les charges et les derniers procès-verbaux d’assemblée générale de la copropriété. Rien n’est obligatoire pour une première estimation.'],
+    ['Suis-je obligé de vendre avec vous ensuite ?', 'Non. Vous restez libre de vendre, quand vous le souhaitez, avec qui vous le souhaitez.'],
+  ];
+  const ld = [
+    fil(url, `Estimation immobilière à ${p.ville}`),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: `Estimation immobilière à ${p.ville}`,
+      serviceType: 'Estimation immobilière',
+      provider: agence(s.nom.replace(/^(le|la) /, '')),
+      areaServed: s.nom.replace(/^(le|la) /, ''),
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', description: 'Estimation offerte et sans engagement' },
+    },
+    faqLd(faq),
+  ];
+  const corps = `<section>
+    <div class="lecture">
+      <p>Vous pensez à vendre ${esc(p.zone)} ? Avant de fixer un prix, il faut connaître la valeur réelle de votre bien sur le marché d’aujourd’hui. Néné Mar se déplace, visite votre bien et vous remet une estimation argumentée, offerte et sans engagement.</p>
+      ${vendus.length ? `<p>Marli Immobilier a déjà vendu ${vendus.length} bien${vendus.length > 1 ? 's' : ''} dans ce secteur. Votre estimation s’appuie sur ces ventes, sur les ventes récentes enregistrées par les notaires et sur ce qui rend votre bien unique.</p>` : ''}
+    </div>
+  </section>
+
+  <section>
+    <div class="lecture">
+      <span class="etiquette">Comment ça se passe</span>
+      <h2>Une estimation en quatre temps</h2>
+      <ol class="etapes">
+        <li><strong>Un premier échange</strong>Par téléphone ou par le formulaire ci-dessous : l’adresse, le type de bien et votre projet.</li>
+        <li><strong>La visite</strong>Néné Mar découvre votre bien, son état, ses atouts et son histoire. Comptez environ une heure.</li>
+        <li><strong>L’analyse</strong>Ventes comparables du quartier, état du marché, points forts et points à préparer.</li>
+        <li><strong>L’estimation</strong>Un prix argumenté, et la façon dont votre bien sera présenté s’il est mis en vente.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="formulaire">
+    <div class="lecture">
+      <span class="etiquette">Estimation offerte</span>
+      <h2>Parlez-nous de votre bien</h2>
+      <form id="estimation">
+        <input type="text" name="hp_marli" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="deux">
+          <div><label for="e-lieu">Adresse ou commune *</label><input id="e-lieu" name="localisation" required value="${esc(p.ville)}"></div>
+          <div><label for="e-type">Type de bien *</label><select id="e-type" name="typeBien" required><option value="">Choisir</option><option>Appartement</option><option>Maison</option><option>Immeuble</option><option>Local commercial</option><option>Terrain</option><option>Autre</option></select></div>
+          <div><label for="e-surface">Surface (m²)</label><input id="e-surface" name="superficie" inputmode="numeric"></div>
+          <div><label for="e-pieces">Nombre de pièces</label><input id="e-pieces" name="pieces" inputmode="numeric"></div>
+          <div><label for="e-nom">Nom et prénom *</label><input id="e-nom" name="name" required autocomplete="name"></div>
+          <div><label for="e-tel">Téléphone *</label><input id="e-tel" name="phone" type="tel" required autocomplete="tel"></div>
+        </div>
+        <label for="e-mail">E-mail *</label><input id="e-mail" name="email" type="email" required autocomplete="email">
+        <label for="e-message">Votre projet</label><textarea id="e-message" name="message" placeholder="Vos délais, l’état du bien, ce qui vous y attache…"></textarea>
+        <button class="bouton plein" type="submit">Demander mon estimation offerte</button>
+        <p class="retour" id="retour" hidden></p>
+      </form>
+      <p>Vous préférez parler ? Appelez Néné Mar au <a href="${TEL_LIEN}">${TEL}</a>.</p>
+    </div>
+  </section>
+
+  ${vendus.length ? `<section class="vendus">
+    <span class="etiquette">Ils nous ont fait confiance</span>
+    <h2>Déjà vendus par Marli Immobilier ${esc(p.zone)}</h2>
+    <div class="grille">
+      ${vendus.slice(0, 8).map(carte).join('\n      ')}
+    </div>
+    <div class="boutons"><a class="bouton" href="${SITE}/immobilier/biens-vendus">Tous nos biens vendus</a></div>
+  </section>` : ''}
+
+  ${blocFaq(faq)}`;
+  const script = `<script>
+  (function () {
+    var f = document.getElementById('estimation'), r = document.getElementById('retour');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Envoi…';
+      var d = {}; new FormData(f).forEach(function (v, k) { d[k] = v; });
+      d.message = (d.message ? d.message + '\\n\\n' : '') + 'Demande envoyée depuis la page Estimation ${p.ville}.';
+      fetch('https://marli-backend.onrender.com/form/selling', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (x) { if (!x.ok) throw new Error(); f.reset(); r.textContent = 'Merci ! Votre demande est bien envoyée. Néné Mar vous rappelle très vite pour convenir d’une visite.'; })
+        .catch(function () { r.textContent = 'L’envoi n’a pas abouti. Réessayez ou appelez Néné Mar au ${TEL}.'; })
+        .finally(function () { r.hidden = false; b.disabled = false; b.textContent = 'Demander mon estimation offerte'; });
+    });
+  })();
+  </script>`;
+  return gabarit({
+    url,
+    title: `Estimation immobilière à ${p.ville}, offerte et sans engagement | Marli Immobilier`,
+    description: `Faites estimer gratuitement votre appartement ou votre maison ${p.zone}. Visite, analyse des ventes comparables, prix argumenté : Marli Immobilier, agence indépendante.`,
+    h1: `Estimation immobilière à ${p.ville}`,
+    etiquette: 'Estimation offerte',
+    accroche: 'Le juste prix de votre bien, expliqué, sans engagement.',
+    image,
+    ld,
+    corps,
+    script,
+  });
 }

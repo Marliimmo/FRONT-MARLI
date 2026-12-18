@@ -7,7 +7,7 @@
 // Un article est publié quand sa date de publication est atteinte. Un article modifié dans le
 // dashboard est régénéré ; un article supprimé du dashboard est retiré du site.
 // Options : --dry-run (ne rien écrire), --force (ignorer les dates), --sitemap (régénérer le sitemap).
-import { SECTEURS, pageSecteur } from './secteurs.mjs';
+import { SECTEURS, PAGES_VENDEURS, pageSecteur, pageVendus, pageEstimation } from './secteurs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -127,7 +127,7 @@ function updateSitemap(index, biens = null) {
   }
   // pages des secteurs (référencement local)
   xml = xml.replace(/\s*<url>\s*<loc>[^<]*\/immobilier\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
-  const entriesSecteurs = SECTEURS.map((s) => `
+  const entriesSecteurs = [...SECTEURS, ...PAGES_VENDEURS].map((s) => `
   <url>
     <loc>${SITE}/immobilier/${s.slug}</loc>
     <changefreq>weekly</changefreq>
@@ -347,10 +347,14 @@ async function syncBiens() {
   }
   // Pages de référencement local par secteur : public/immobilier/<secteur>/index.html
   const SECTEURS_DIR = path.join(ROOT, 'public/immobilier');
-  for (const s of SECTEURS) {
-    const dossier = path.join(SECTEURS_DIR, s.slug);
+  const pagesLocales = [
+    ...SECTEURS.map((s) => [s.slug, () => pageSecteur(s, publics)]),
+    ...PAGES_VENDEURS.map((p) => [p.slug, () => (p.secteur ? pageEstimation(p, publics) : pageVendus(publics))]),
+  ];
+  for (const [slug, fabriquer] of pagesLocales) {
+    const dossier = path.join(SECTEURS_DIR, slug);
     const f = path.join(dossier, 'index.html');
-    const contenu = pageSecteur(s, publics);
+    const contenu = fabriquer();
     if (fs.existsSync(f) && fs.readFileSync(f, 'utf8') === contenu) continue;
     if (!DRY) { fs.mkdirSync(dossier, { recursive: true }); fs.writeFileSync(f, contenu); }
     changed++;
