@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Combien vaut mon bien ? Estimation immobilière en ligne gratuite | Marli Immobilier</title>
+  <meta name="description" content="Estimez en ligne le prix de votre appartement ou de votre maison à Besançon, Maîche, dans le Doubs, la Haute-Saône ou le Jura, d’après les ventes notariales récentes. Gratuit et immédiat.">
+  <link rel="canonical" href="https://marli-immobilier.com/immobilier/combien-vaut-mon-bien">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Marli Immobilier">
+  <meta property="og:title" content="Combien vaut mon bien ?">
+  <meta property="og:description" content="Estimez en ligne le prix de votre appartement ou de votre maison à Besançon, Maîche, dans le Doubs, la Haute-Saône ou le Jura, d’après les ventes notariales récentes. Gratuit et immédiat.">
+  <meta property="og:url" content="https://marli-immobilier.com/immobilier/combien-vaut-mon-bien">
+  <meta property="og:image" content="https://marli-immobilier.com/immobilier/besancon.jpg">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Jost:wght@400&display=swap">
+  <link rel="preconnect" href="https://res.cloudinary.com">
+  <style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1E1E1E; color: #CFCFCF; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; line-height: 1.7; }
+  a { color: #fff; }
+  .etiquette { font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #A8A8A8; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 6%; background: #000; }
+  header .marque { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; line-height: 1.3; }
+  header .marque img { height: 34px; }
+  header nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  header nav a { font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; }
+  .hero { position: relative; min-height: 62vh; display: flex; align-items: flex-end; padding: 0 6% 56px; overflow: hidden; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(0.55); }
+  .hero .texte { position: relative; max-width: 820px; }
+  h1 { margin: 12px 0; color: #fff; font-weight: 300; font-size: clamp(32px, 5vw, 60px); line-height: 1.1; }
+  .hero p { margin: 0; color: #fff; font-size: clamp(17px, 1.6vw, 21px); }
+  section { padding: 72px 6%; }
+  .lecture { max-width: 760px; margin: 0 auto; font-size: 18px; }
+  h2 { margin: 0 0 28px; color: #fff; font-weight: 300; font-size: clamp(26px, 3vw, 38px); line-height: 1.2; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px; }
+  .carte { text-decoration: none; color: #CFCFCF; display: block; }
+  .carte .photo { aspect-ratio: 4 / 5; background: #2A2A2A; overflow: hidden; }
+  .carte img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+  .carte:hover img { transform: scale(1.03); }
+  .carte h3 { margin: 14px 0 2px; color: #fff; font-weight: 400; font-size: 20px; }
+  .carte .lieu { font-size: 14px; color: #A8A8A8; }
+  .carte .prix { margin-top: 4px; color: #fff; }
+  .badge { display: inline-block; margin-top: 6px; padding: 2px 10px; border: 1px solid #C9824F; color: #C9824F; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+  .vendus img { filter: grayscale(1); }
+  .boutons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  .bouton { display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; border: 1px solid #fff; text-decoration: none; font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
+  .bouton.plein { background: #fff; color: #000; }
+  .vide { max-width: 760px; }
+  details { border-bottom: 1px solid #3A3A3A; padding: 18px 0; max-width: 860px; }
+  summary { cursor: pointer; color: #fff; font-size: 18px; }
+  details p { margin: 12px 0 0; }
+  .secteurs { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+  footer { padding: 48px 6%; background: #000; font-size: 14px; color: #A8A8A8; }
+  footer a { color: #fff; }
+  form { max-width: 760px; }
+  label { display: block; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #A8A8A8; }
+  input, select, textarea { width: 100%; margin: 6px 0 30px; padding: 12px 0; border: 0; border-bottom: 1px solid #3A3A3A; background: transparent; color: #fff; font: 300 16px 'Montserrat', sans-serif; outline: none; }
+  input:focus, select:focus, textarea:focus { border-bottom-color: #fff; }
+  select option { color: #000; }
+  textarea { min-height: 100px; resize: vertical; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  button.bouton { cursor: pointer; font-family: 'Jost', sans-serif; }
+  .retour { margin-top: 18px; padding: 12px 16px; background: #2A2A2A; border-left: 2px solid #C9824F; color: #fff; }
+  ol.etapes { counter-reset: e; list-style: none; padding: 0; max-width: 860px; }
+  ol.etapes li { counter-increment: e; position: relative; padding: 0 0 26px 64px; }
+  ol.etapes li::before { content: counter(e); position: absolute; left: 0; top: -4px; width: 42px; height: 42px; border: 1px solid #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; }
+  ol.etapes strong { color: #fff; font-weight: 400; display: block; }
+  .chiffres { display: flex; flex-wrap: wrap; gap: 24px 56px; margin: 8px 0 28px; }
+  .chiffres div { display: flex; flex-direction: column; }
+  .chiffres strong { color: #fff; font-weight: 300; font-size: 44px; line-height: 1.1; }
+  table.prix { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 16px; }
+  table.prix th { text-align: left; font-family: 'Jost', sans-serif; font-weight: 400; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #A8A8A8; padding: 10px 12px 10px 0; border-bottom: 1px solid #3A3A3A; }
+  table.prix td { padding: 12px 12px 12px 0; border-bottom: 1px solid #2A2A2A; color: #fff; }
+  .note { font-size: 14px; color: #A8A8A8; }
+  #resultat h2#r-fourchette { font-size: clamp(30px, 4vw, 48px); margin-bottom: 8px; }
+  #resultat form { margin-top: 18px; }
+  @media (max-width: 750px) { table.prix { font-size: 14px; } table.prix th:nth-child(3), table.prix td:nth-child(3) { display: none; } }
+  @media (max-width: 750px) { .deux { grid-template-columns: 1fr; } }
+  @media (max-width: 750px) { header nav { display: none; } section { padding: 56px 6%; } }
+</style>
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Marli Immobilier",
+        "item": "https://marli-immobilier.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Combien vaut mon bien ?",
+        "item": "https://marli-immobilier.com/immobilier/combien-vaut-mon-bien"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Comment la fourchette est-elle calculée ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "À partir des ventes de maisons et d’appartements signées chez les notaires dans votre commune au cours des deux dernières années (base DVF publiée par l’administration fiscale). Quand la commune compte trop peu de ventes, nous utilisons celles des communes situées à moins de 10 km."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Est-ce une estimation fiable ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "C’est un ordre de grandeur. L’état, l’étage, la vue, l’extérieur ou le diagnostic énergétique peuvent faire varier le prix bien au-delà de cette fourchette. Pour un prix juste, rien ne remplace une visite : elle est offerte."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mes informations sont-elles enregistrées ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non, le calcul se fait sur cette page. Vos coordonnées ne nous sont transmises que si vous demandez l’estimation précise."
+        }
+      }
+    ]
+  }
+]
+  </script>
+</head>
+<body>
+  <header>
+    <a class="marque" href="https://marli-immobilier.com/"><img src="/images/marli-logo.png" alt="Marli Immobilier"><span>Passeur d’histoires<br>immobilières</span></a>
+    <nav>
+      <a href="https://marli-immobilier.com/acheter">Acheter</a>
+      <a href="https://marli-immobilier.com/vendre">Vendre</a>
+      <a href="https://marli-immobilier.com/immobilier/biens-vendus">Biens vendus</a>
+      <a href="https://marli-immobilier.com/avis-de-recherche">Avis de recherche</a>
+      <a href="https://marli-immobilier.com/a-propos">L’agence</a>
+      <a href="https://marli-immobilier.com/nous-contacter">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <img src="https://marli-immobilier.com/immobilier/besancon.jpg" alt="">
+    <div class="texte">
+      <span class="etiquette">Estimation en ligne, gratuite</span>
+      <h1>Combien vaut mon bien ?</h1>
+      <p>Une première fourchette de prix en quelques secondes, d’après les ventes réelles autour de chez vous.</p>
+    </div>
+  </div>
+
+  <section id="outil">
+    <div class="lecture">
+      <p>Indiquez la commune, le type de bien et sa surface : vous obtenez tout de suite une fourchette de prix, calculée sur les ventes réellement signées chez les notaires autour de chez vous.</p>
+      <form id="calcul">
+        <div class="deux">
+          <div><label for="o-commune">Commune *</label><input id="o-commune" list="o-communes" required placeholder="ex. Besançon" autocomplete="off"><datalist id="o-communes"></datalist></div>
+          <div><label for="o-type">Type de bien *</label><select id="o-type" required><option value="appartement">Appartement</option><option value="maison">Maison</option></select></div>
+          <div><label for="o-surface">Surface habitable (m²) *</label><input id="o-surface" type="number" min="9" max="1000" required inputmode="numeric"></div>
+          <div><label for="o-pieces">Nombre de pièces</label><select id="o-pieces"><option value="">Choisir</option><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5 et plus</option></select></div>
+          <div><label for="o-etat">État général</label><select id="o-etat"><option value="moyen">Bon état</option><option value="bas">Travaux à prévoir</option><option value="haut">Refait à neuf ou d’exception</option></select></div>
+        </div>
+        <button class="bouton plein" type="submit">Voir la fourchette de prix</button>
+        <p class="retour" id="o-erreur" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="resultat" hidden>
+    <div class="lecture">
+      <span class="etiquette">Votre estimation indicative</span>
+      <h2 id="r-fourchette"></h2>
+      <p id="r-detail"></p>
+      <p class="note">Fourchette statistique : elle ne tient compte ni de l’étage, ni de la vue, ni de l’extérieur, ni du diagnostic énergétique. Pour un prix juste, Néné Mar vient voir votre bien.</p>
+      <span class="etiquette">Estimation précise, offerte</span>
+      <h2>Recevoir l’estimation de Néné Mar</h2>
+      <form id="contact">
+        <input type="text" name="hp_marli" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="deux">
+          <div><label for="c-nom">Nom et prénom *</label><input id="c-nom" name="name" required autocomplete="name"></div>
+          <div><label for="c-tel">Téléphone *</label><input id="c-tel" name="phone" type="tel" required autocomplete="tel"></div>
+        </div>
+        <label for="c-mail">E-mail *</label><input id="c-mail" name="email" type="email" required autocomplete="email">
+        <label for="c-adresse">Adresse du bien</label><input id="c-adresse" name="adresse" autocomplete="street-address">
+        <label for="c-message">Votre projet</label><textarea id="c-message" name="projet" placeholder="Vos délais, ce qui fait le charme du bien…"></textarea>
+        <button class="bouton plein" type="submit">Demander mon estimation offerte</button>
+        <p class="retour" id="c-retour" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="lecture">
+      <span class="etiquette">Questions fréquentes</span>
+      <h2>Vos questions, nos réponses</h2>
+      <details><summary>Comment la fourchette est-elle calculée ?</summary><p>À partir des ventes de maisons et d’appartements signées chez les notaires dans votre commune au cours des deux dernières années (base DVF publiée par l’administration fiscale). Quand la commune compte trop peu de ventes, nous utilisons celles des communes situées à moins de 10 km.</p></details>
+      <details><summary>Est-ce une estimation fiable ?</summary><p>C’est un ordre de grandeur. L’état, l’étage, la vue, l’extérieur ou le diagnostic énergétique peuvent faire varier le prix bien au-delà de cette fourchette. Pour un prix juste, rien ne remplace une visite : elle est offerte.</p></details>
+      <details><summary>Mes informations sont-elles enregistrées ?</summary><p>Non, le calcul se fait sur cette page. Vos coordonnées ne nous sont transmises que si vous demandez l’estimation précise.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="lecture"><p class="note">Source des prix : DVF, Demandes de valeurs foncières (DGFiP), data.gouv.fr, Licence Ouverte, ventes de janvier 2024 à décembre 2025. Calcul Marli Immobilier.</p>
+    <p class="note">Voir aussi : <a href="https://marli-immobilier.com/immobilier/prix-immobilier-besancon">prix de l’immobilier à Besançon</a> · <a href="https://marli-immobilier.com/immobilier/prix-immobilier-maiche">prix de l’immobilier à Maîche</a></p></div>
+  </section>
+
+  <footer>
+    <p class="etiquette">Marli Immobilier près de chez vous</p>
+    <div class="secteurs">
+      <a href="https://marli-immobilier.com/immobilier/besancon">Immobilier Besançon</a>
+      <a href="https://marli-immobilier.com/immobilier/maiche-haut-doubs">Immobilier Maîche et Haut-Doubs</a>
+      <a href="https://marli-immobilier.com/immobilier/doubs">Immobilier Doubs</a>
+      <a href="https://marli-immobilier.com/immobilier/haute-saone">Immobilier Haute-Saône</a>
+      <a href="https://marli-immobilier.com/immobilier/jura">Immobilier Jura</a>
+      <a href="https://marli-immobilier.com/immobilier/estimation-besancon">Estimation à Besançon</a>
+      <a href="https://marli-immobilier.com/immobilier/estimation-maiche">Estimation à Maîche</a>
+      <a href="https://marli-immobilier.com/immobilier/biens-vendus">Nos biens vendus</a>
+      <a href="https://marli-immobilier.com/immobilier/combien-vaut-mon-bien">Combien vaut mon bien ?</a>
+      <a href="https://marli-immobilier.com/immobilier/prix-immobilier-besancon">Prix immobilier Besançon</a>
+      <a href="https://marli-immobilier.com/immobilier/prix-immobilier-maiche">Prix immobilier Maîche</a>
+    </div>
+    <p>Marli Immobilier, passeur d’histoires immobilières · 7 rue Henri Weil, 25000 Besançon · <a href="tel:+33688740621">06 88 74 06 21</a> · <a href="mailto:contact@marli-immobilier.com">contact@marli-immobilier.com</a></p>
+    <p><a href="https://marli-immobilier.com/honoraires">Honoraires</a> · <a href="https://marli-immobilier.com/mentions-legales">Mentions légales</a></p>
+  </footer>
+  <script>
+  (function () {
+    var donnees = null, choix = null;
+    var norm = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+    var eur = function (n) { return Math.round(n).toLocaleString('fr-FR') + ' €'; };
+    var mille = function (n) { return Math.round(n / 1000) * 1000; };
+    var MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+    var mois = function (iso) { var d = new Date(iso + 'T00:00:00Z'); return MOIS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+    fetch('/donnees/prix.json').then(function (r) { return r.json(); }).then(function (d) {
+      donnees = d;
+      var dl = document.getElementById('o-communes');
+      Object.keys(d.communes).map(function (k) { return d.communes[k]; })
+        .sort(function (a, b) { return b.ventes - a.ventes; })
+        .forEach(function (c) { var o = document.createElement('option'); o.value = c.nom + (c.cp ? ' (' + c.cp + ')' : ''); dl.appendChild(o); });
+    });
+    var trouver = function (saisie) {
+      var s = norm(saisie.replace(/\(.*\)/, ''));
+      var cp = (saisie.match(/\d{5}/) || [])[0];
+      var liste = Object.keys(donnees.communes).map(function (k) { return donnees.communes[k]; });
+      return liste.filter(function (c) { return norm(c.nom) === s && (!cp || c.cp === cp); })[0]
+        || liste.filter(function (c) { return norm(c.nom) === s; })[0]
+        || liste.filter(function (c) { return norm(c.nom).indexOf(s) === 0; }).sort(function (a, b) { return b.ventes - a.ventes; })[0];
+    };
+    document.getElementById('calcul').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = document.getElementById('o-erreur'); err.hidden = true;
+      if (!donnees) { err.textContent = 'Les prix se chargent, réessayez dans un instant.'; err.hidden = false; return; }
+      var c = trouver(document.getElementById('o-commune').value);
+      var type = document.getElementById('o-type').value;
+      var surface = parseFloat(document.getElementById('o-surface').value);
+      var pieces = document.getElementById('o-pieces').value;
+      var etat = document.getElementById('o-etat').value;
+      var st = c && c[type];
+      if (!st) {
+        err.textContent = c ? 'Trop peu de ventes de ce type autour de ' + c.nom + ' pour un calcul fiable. Demandez directement une estimation offerte à Néné Mar au 06 88 74 06 21.'
+          : 'Commune introuvable dans le Doubs, la Haute-Saône ou le Jura. Choisissez-la dans la liste proposée.';
+        err.hidden = false; return;
+      }
+      if (type === 'appartement' && pieces && st.pieces) { var k = pieces === '5' ? '5+' : pieces; if (st.pieces[k]) st = st.pieces[k]; }
+      var bas = etat === 'haut' ? st.m : st.b, haut = etat === 'bas' ? st.m : st.h;
+      var lo = mille(bas * surface), hi = mille(haut * surface);
+      document.getElementById('r-fourchette').textContent = 'Entre ' + eur(lo) + ' et ' + eur(hi);
+      document.getElementById('r-detail').textContent = 'Pour ' + (type === 'maison' ? 'une maison' : 'un appartement') + ' de ' + surface + ' m² à ' + c.nom
+        + ', d’après ' + st.n + ' ventes ' + (st.elargi ? 'dans un rayon de ' + st.elargi + ' km' : 'dans la commune')
+        + ' de ' + mois(donnees.periode.debut) + ' à ' + mois(donnees.periode.fin) + '. Prix médian : ' + eur(st.m) + ' le m².';
+      choix = { commune: c.nom + (c.cp ? ' ' + c.cp : ''), type: type, surface: surface, pieces: pieces, etat: etat, fourchette: eur(lo) + ' à ' + eur(hi) };
+      var r = document.getElementById('resultat'); r.hidden = false;
+      r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('contact').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, b = f.querySelector('button'), r = document.getElementById('c-retour');
+      b.disabled = true; b.textContent = 'Envoi…';
+      var d = {}; new FormData(f).forEach(function (v, k) { d[k] = v; });
+      var etats = { bas: 'travaux à prévoir', moyen: 'bon état', haut: 'refait à neuf ou d’exception' };
+      var corps = {
+        hp_marli: d.hp_marli, name: d.name, email: d.email, phone: d.phone,
+        localisation: (d.adresse ? d.adresse + ', ' : '') + (choix ? choix.commune : ''),
+        typeBien: choix ? (choix.type === 'maison' ? 'Maison' : 'Appartement') : '',
+        superficie: choix ? String(choix.surface) : '', pieces: choix && choix.pieces ? choix.pieces : '',
+        message: (d.projet ? d.projet + '\n\n' : '') + 'Demande envoyée depuis l’outil « Combien vaut mon bien ? ».'
+          + (choix ? '\nÉtat indiqué : ' + etats[choix.etat] + '. Fourchette affichée : ' + choix.fourchette + '.' : '')
+      };
+      fetch('https://marli-backend.onrender.com/form/selling', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) })
+        .then(function (x) { if (!x.ok) throw new Error(); f.reset(); r.textContent = 'Merci ! Votre demande est bien envoyée. Néné Mar vous rappelle très vite pour convenir d’une visite.'; })
+        .catch(function () { r.textContent = 'L’envoi n’a pas abouti. Réessayez ou appelez Néné Mar au 06 88 74 06 21.'; })
+        .finally(function () { r.hidden = false; b.disabled = false; b.textContent = 'Demander mon estimation offerte'; });
+    });
+  })();
+  </script>
+</body>
+</html>

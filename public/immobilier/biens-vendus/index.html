@@ -73,6 +73,13 @@
   .chiffres { display: flex; flex-wrap: wrap; gap: 24px 56px; margin: 8px 0 28px; }
   .chiffres div { display: flex; flex-direction: column; }
   .chiffres strong { color: #fff; font-weight: 300; font-size: 44px; line-height: 1.1; }
+  table.prix { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 16px; }
+  table.prix th { text-align: left; font-family: 'Jost', sans-serif; font-weight: 400; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #A8A8A8; padding: 10px 12px 10px 0; border-bottom: 1px solid #3A3A3A; }
+  table.prix td { padding: 12px 12px 12px 0; border-bottom: 1px solid #2A2A2A; color: #fff; }
+  .note { font-size: 14px; color: #A8A8A8; }
+  #resultat h2#r-fourchette { font-size: clamp(30px, 4vw, 48px); margin-bottom: 8px; }
+  #resultat form { margin-top: 18px; }
+  @media (max-width: 750px) { table.prix { font-size: 14px; } table.prix th:nth-child(3), table.prix td:nth-child(3) { display: none; } }
   @media (max-width: 750px) { .deux { grid-template-columns: 1fr; } }
   @media (max-width: 750px) { header nav { display: none; } section { padding: 56px 6%; } }
 </style>
@@ -593,6 +600,9 @@
       <a href="https://marli-immobilier.com/immobilier/estimation-besancon">Estimation à Besançon</a>
       <a href="https://marli-immobilier.com/immobilier/estimation-maiche">Estimation à Maîche</a>
       <a href="https://marli-immobilier.com/immobilier/biens-vendus">Nos biens vendus</a>
+      <a href="https://marli-immobilier.com/immobilier/combien-vaut-mon-bien">Combien vaut mon bien ?</a>
+      <a href="https://marli-immobilier.com/immobilier/prix-immobilier-besancon">Prix immobilier Besançon</a>
+      <a href="https://marli-immobilier.com/immobilier/prix-immobilier-maiche">Prix immobilier Maîche</a>
     </div>
     <p>Marli Immobilier, passeur d’histoires immobilières · 7 rue Henri Weil, 25000 Besançon · <a href="tel:+33688740621">06 88 74 06 21</a> · <a href="mailto:contact@marli-immobilier.com">contact@marli-immobilier.com</a></p>
     <p><a href="https://marli-immobilier.com/honoraires">Honoraires</a> · <a href="https://marli-immobilier.com/mentions-legales">Mentions légales</a></p>
