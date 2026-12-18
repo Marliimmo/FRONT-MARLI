@@ -1,0 +1,39 @@
+name: Prix de l'immobilier (DVF)
+
+# Recalcule chaque mois les prix au m² par commune à partir des ventes notariales (DVF),
+# pour l'outil « Combien vaut mon bien ? » et les pages de prix.
+on:
+  schedule:
+    - cron: '23 4 3 * *'   # le 3 de chaque mois
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  prix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Calculer les prix par commune
+        run: node --max-old-space-size=4096 scripts/prix-dvf.mjs
+
+      - name: Commit et push (déclenche le déploiement Vercel)
+        run: |
+          if [ -z "$(git status --porcelain public/donnees)" ]; then echo "Rien de nouveau."; exit 0; fi
+          git config user.name "Marliimmo"
+          git config user.email "marli.immobilier@gmail.com"
+          git add public/donnees/prix.json
+          git commit -m "Prix de l'immobilier mis à jour (DVF) $(date +%F)"
+          git pull --rebase
+          git push
