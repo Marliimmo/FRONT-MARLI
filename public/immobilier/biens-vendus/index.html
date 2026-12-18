@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos 28 biens vendus à Besançon, Maîche et en Franche-Comté | Marli Immobilier</title>
+  <meta name="description" content="28 appartements, maisons et immeubles vendus par Marli Immobilier à Besançon, Maîche, Gray et en Franche-Comté. Découvrez leurs histoires et faites estimer votre bien.">
+  <link rel="canonical" href="https://marli-immobilier.com/immobilier/biens-vendus">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Marli Immobilier">
+  <meta property="og:title" content="Nos biens vendus">
+  <meta property="og:description" content="28 appartements, maisons et immeubles vendus par Marli Immobilier à Besançon, Maîche, Gray et en Franche-Comté. Découvrez leurs histoires et faites estimer votre bien.">
+  <meta property="og:url" content="https://marli-immobilier.com/immobilier/biens-vendus">
+  <meta property="og:image" content="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_limit,w_1800/v1766166466/marli-biens/z1sq2hohdvylajelmp81.png">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Jost:wght@400&display=swap">
+  <link rel="preconnect" href="https://res.cloudinary.com">
+  <style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1E1E1E; color: #CFCFCF; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; line-height: 1.7; }
+  a { color: #fff; }
+  .etiquette { font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #A8A8A8; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 6%; background: #000; }
+  header .marque { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; line-height: 1.3; }
+  header .marque img { height: 34px; }
+  header nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  header nav a { font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; }
+  .hero { position: relative; min-height: 62vh; display: flex; align-items: flex-end; padding: 0 6% 56px; overflow: hidden; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(0.55); }
+  .hero .texte { position: relative; max-width: 820px; }
+  h1 { margin: 12px 0; color: #fff; font-weight: 300; font-size: clamp(32px, 5vw, 60px); line-height: 1.1; }
+  .hero p { margin: 0; color: #fff; font-size: clamp(17px, 1.6vw, 21px); }
+  section { padding: 72px 6%; }
+  .lecture { max-width: 760px; margin: 0 auto; font-size: 18px; }
+  h2 { margin: 0 0 28px; color: #fff; font-weight: 300; font-size: clamp(26px, 3vw, 38px); line-height: 1.2; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px; }
+  .carte { text-decoration: none; color: #CFCFCF; display: block; }
+  .carte .photo { aspect-ratio: 4 / 5; background: #2A2A2A; overflow: hidden; }
+  .carte img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+  .carte:hover img { transform: scale(1.03); }
+  .carte h3 { margin: 14px 0 2px; color: #fff; font-weight: 400; font-size: 20px; }
+  .carte .lieu { font-size: 14px; color: #A8A8A8; }
+  .carte .prix { margin-top: 4px; color: #fff; }
+  .badge { display: inline-block; margin-top: 6px; padding: 2px 10px; border: 1px solid #C9824F; color: #C9824F; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+  .vendus img { filter: grayscale(1); }
+  .boutons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  .bouton { display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; border: 1px solid #fff; text-decoration: none; font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
+  .bouton.plein { background: #fff; color: #000; }
+  .vide { max-width: 760px; }
+  details { border-bottom: 1px solid #3A3A3A; padding: 18px 0; max-width: 860px; }
+  summary { cursor: pointer; color: #fff; font-size: 18px; }
+  details p { margin: 12px 0 0; }
+  .secteurs { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+  footer { padding: 48px 6%; background: #000; font-size: 14px; color: #A8A8A8; }
+  footer a { color: #fff; }
+  form { max-width: 760px; }
+  label { display: block; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #A8A8A8; }
+  input, select, textarea { width: 100%; margin: 6px 0 30px; padding: 12px 0; border: 0; border-bottom: 1px solid #3A3A3A; background: transparent; color: #fff; font: 300 16px 'Montserrat', sans-serif; outline: none; }
+  input:focus, select:focus, textarea:focus { border-bottom-color: #fff; }
+  select option { color: #000; }
+  textarea { min-height: 100px; resize: vertical; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  button.bouton { cursor: pointer; font-family: 'Jost', sans-serif; }
+  .retour { margin-top: 18px; padding: 12px 16px; background: #2A2A2A; border-left: 2px solid #C9824F; color: #fff; }
+  ol.etapes { counter-reset: e; list-style: none; padding: 0; max-width: 860px; }
+  ol.etapes li { counter-increment: e; position: relative; padding: 0 0 26px 64px; }
+  ol.etapes li::before { content: counter(e); position: absolute; left: 0; top: -4px; width: 42px; height: 42px; border: 1px solid #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; }
+  ol.etapes strong { color: #fff; font-weight: 400; display: block; }
+  .chiffres { display: flex; flex-wrap: wrap; gap: 24px 56px; margin: 8px 0 28px; }
+  .chiffres div { display: flex; flex-direction: column; }
+  .chiffres strong { color: #fff; font-weight: 300; font-size: 44px; line-height: 1.1; }
+  @media (max-width: 750px) { .deux { grid-template-columns: 1fr; } }
+  @media (max-width: 750px) { header nav { display: none; } section { padding: 56px 6%; } }
+</style>
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Marli Immobilier",
+        "item": "https://marli-immobilier.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Nos biens vendus",
+        "item": "https://marli-immobilier.com/immobilier/biens-vendus"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Biens vendus par Marli Immobilier",
+    "numberOfItems": 28,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://marli-immobilier.com/bien/zc0803",
+        "name": "Renaissance à la carte"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://marli-immobilier.com/bien/ycWz37",
+        "name": "Le jardin de Simone"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://marli-immobilier.com/bien/XLmR46",
+        "name": "La belle endormie"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "url": "https://marli-immobilier.com/bien/aTd666",
+        "name": "Les Sénégaulois"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "url": "https://marli-immobilier.com/bien/bEt239",
+        "name": "Collab #1"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "url": "https://marli-immobilier.com/bien/zTmi41",
+        "name": "Melting Pot"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "url": "https://marli-immobilier.com/bien/BvfM91",
+        "name": "Oups!"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "url": "https://marli-immobilier.com/bien/egw314",
+        "name": "Panorama vue du ciel"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "url": "https://marli-immobilier.com/bien/ZQfd06",
+        "name": "A vos calculettes Gray"
+      },
+      {
+        "@type": "ListItem",
+        "position": 10,
+        "url": "https://marli-immobilier.com/bien/6fXs49",
+        "name": "Héritage 4"
+      },
+      {
+        "@type": "ListItem",
+        "position": 11,
+        "url": "https://marli-immobilier.com/bien/jf5c55",
+        "name": "Héritage 5"
+      },
+      {
+        "@type": "ListItem",
+        "position": 12,
+        "url": "https://marli-immobilier.com/bien/vF2R56",
+        "name": "Héritage 3"
+      },
+      {
+        "@type": "ListItem",
+        "position": 13,
+        "url": "https://marli-immobilier.com/bien/sQz543",
+        "name": "Héritage 2"
+      },
+      {
+        "@type": "ListItem",
+        "position": 14,
+        "url": "https://marli-immobilier.com/bien/xX2410",
+        "name": "COMPTE DOUBLE"
+      },
+      {
+        "@type": "ListItem",
+        "position": 15,
+        "url": "https://marli-immobilier.com/bien/mDc682",
+        "name": "Héritage 1"
+      },
+      {
+        "@type": "ListItem",
+        "position": 16,
+        "url": "https://marli-immobilier.com/bien/uKOa80",
+        "name": "Stéphane"
+      },
+      {
+        "@type": "ListItem",
+        "position": 17,
+        "url": "https://marli-immobilier.com/bien/vnhH07",
+        "name": "Selon vous"
+      },
+      {
+        "@type": "ListItem",
+        "position": 18,
+        "url": "https://marli-immobilier.com/bien/wVe863",
+        "name": "Droit au bail"
+      },
+      {
+        "@type": "ListItem",
+        "position": 19,
+        "url": "https://marli-immobilier.com/bien/8PYy42",
+        "name": "ÉPICE"
+      },
+      {
+        "@type": "ListItem",
+        "position": 20,
+        "url": "https://marli-immobilier.com/bien/L6u657",
+        "name": "D’artagnan"
+      },
+      {
+        "@type": "ListItem",
+        "position": 21,
+        "url": "https://marli-immobilier.com/bien/DLAv17",
+        "name": "À vos calculettes"
+      },
+      {
+        "@type": "ListItem",
+        "position": 22,
+        "url": "https://marli-immobilier.com/bien/E3SF01",
+        "name": "L‘histoire dans L’HISTOIRE"
+      },
+      {
+        "@type": "ListItem",
+        "position": 23,
+        "url": "https://marli-immobilier.com/bien/gBy632",
+        "name": "Jadis"
+      },
+      {
+        "@type": "ListItem",
+        "position": 24,
+        "url": "https://marli-immobilier.com/bien/3Hf805",
+        "name": "Les vaites"
+      },
+      {
+        "@type": "ListItem",
+        "position": 25,
+        "url": "https://marli-immobilier.com/bien/NLjS98",
+        "name": "LA DER"
+      },
+      {
+        "@type": "ListItem",
+        "position": 26,
+        "url": "https://marli-immobilier.com/bien/SrIg76",
+        "name": "Poutres et compagnie"
+      },
+      {
+        "@type": "ListItem",
+        "position": 27,
+        "url": "https://marli-immobilier.com/bien/fQOE04",
+        "name": "Robe rouge"
+      },
+      {
+        "@type": "ListItem",
+        "position": 28,
+        "url": "https://marli-immobilier.com/bien/duo698",
+        "name": "VACUAS"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Pourquoi publier les biens vendus ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Parce qu’une vente réussie est la meilleure preuve de savoir-faire. Chaque bien présenté ici a été estimé, raconté, visité et vendu avec Marli Immobilier."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mon bien ressemble à l’un de ceux-ci, combien vaut-il ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Demandez une estimation : elle est offerte et sans engagement. Néné Mar s’appuie sur les ventes comparables du secteur, dont celles de l’agence."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "Marli Immobilier",
+    "url": "https://marli-immobilier.com",
+    "telephone": "+33688740621",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "7 rue Henri Weil",
+      "postalCode": "25000",
+      "addressLocality": "Besançon",
+      "addressCountry": "FR"
+    },
+    "areaServed": "Franche-Comté"
+  }
+]
+  </script>
+</head>
+<body>
+  <header>
+    <a class="marque" href="https://marli-immobilier.com/"><img src="/images/marli-logo.png" alt="Marli Immobilier"><span>Passeur d’histoires<br>immobilières</span></a>
+    <nav>
+      <a href="https://marli-immobilier.com/acheter">Acheter</a>
+      <a href="https://marli-immobilier.com/vendre">Vendre</a>
+      <a href="https://marli-immobilier.com/immobilier/biens-vendus">Biens vendus</a>
+      <a href="https://marli-immobilier.com/avis-de-recherche">Avis de recherche</a>
+      <a href="https://marli-immobilier.com/a-propos">L’agence</a>
+      <a href="https://marli-immobilier.com/nous-contacter">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_limit,w_1800/v1766166466/marli-biens/z1sq2hohdvylajelmp81.png" alt="">
+    <div class="texte">
+      <span class="etiquette">Les histoires déjà écrites</span>
+      <h1>Nos biens vendus</h1>
+      <p>Chaque vente est une histoire qui se transmet. Voici celles que nous avons déjà écrites.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="lecture">
+      <div class="chiffres">
+        <div><strong>28</strong><span class="etiquette">biens vendus</span></div>
+        <div><strong>21</strong><span class="etiquette">appartements</span></div>
+        <div><strong>3</strong><span class="etiquette">maisons</span></div>
+      </div>
+      <p>Appartements du centre de Besançon, maisons de famille, immeubles de rapport à Maîche et à Gray, locaux commerciaux : chaque bien ci-dessous a trouvé ses nouveaux propriétaires avec Marli Immobilier. Tous ont été présentés de la même façon, par leur histoire, avec des photos soignées et une seule interlocutrice du début à la fin.</p>
+      <div class="boutons">
+        <a class="bouton plein" href="https://marli-immobilier.com/immobilier/estimation-besancon">Faire estimer mon bien</a>
+        <a class="bouton" href="tel:+33688740621">06 88 74 06 21</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="vendus">
+    <span class="etiquette">12 biens vendus</span>
+    <h2>Vendus à Besançon et dans le Grand Besançon</h2>
+    <div class="grille">
+      <a class="carte" href="https://marli-immobilier.com/bien/zc0803">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1766166466/marli-biens/z1sq2hohdvylajelmp81.png" alt="Renaissance à la carte, Besançon 25000" loading="lazy"></div>
+        <h3>Renaissance à la carte</h3>
+        <div class="lieu">Besançon 25000 · Appartement · 118 m² · 3 Chambres</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/XLmR46">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761379231/marli-biens/imagesBienMarli_imagesBienMarli_XLmR46_697c783fc96c8571bea2dd89044e5e76.png" alt="La belle endormie, Besançon 25000" loading="lazy"></div>
+        <h3>La belle endormie</h3>
+        <div class="lieu">Besançon 25000 · Appartement · 118 m² · 3 Chambres</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/aTd666">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761379189/marli-biens/imagesBienMarli_imagesBienMarli_aTd666_ec03223d50edb1e285e678000efca801.webp" alt="Les Sénégaulois, Besançon" loading="lazy"></div>
+        <h3>Les Sénégaulois</h3>
+        <div class="lieu">Besançon · Appartement · duplex · 99m2</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/bEt239">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761379173/marli-biens/imagesBienMarli_imagesBienMarli_bEt239_f8b5a6572e2ab306fb5c49d362396f54.jpg" alt="Collab #1, Besançon" loading="lazy"></div>
+        <h3>Collab #1</h3>
+        <div class="lieu">Besançon · Appartement · 92m2 · 2 Chambres</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/zTmi41">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761379072/marli-biens/imagesBienMarli_imagesBienMarli_zTmi41_def864302cacde3127d57a0082915ced.jpg" alt="Melting Pot, Besançon" loading="lazy"></div>
+        <h3>Melting Pot</h3>
+        <div class="lieu">Besançon · Appartement · 77m2 · 4 chambres</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/egw314">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378836/marli-biens/imagesBienMarli_imagesBienMarli_egw314_3dc0252478ac165acacd0284e1f00e70.jpg" alt="Panorama vue du ciel, Besançon 25000" loading="lazy"></div>
+        <h3>Panorama vue du ciel</h3>
+        <div class="lieu">Besançon 25000 · Appartement · 140m2 · 4 Chambres</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/wVe863">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761379089/marli-biens/imagesBienMarli_imagesBienMarli_wVe863_8f3547d5b8122544f5e11411a879ccd7.jpg" alt="Droit au bail, Besançon Chaprais" loading="lazy"></div>
+        <h3>Droit au bail</h3>
+        <div class="lieu">Besançon Chaprais · Droit au bail · tous commerce sauf restauration · 20m2 boutique</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/8PYy42">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761379050/marli-biens/imagesBienMarli_imagesBienMarli_8PYy42_f6f16009da2935e04d13d3337a2fd6db.jpg" alt="ÉPICE, Besançon Vaîtes 25000" loading="lazy"></div>
+        <h3>ÉPICE</h3>
+        <div class="lieu">Besançon Vaîtes 25000 · Appartement · 69 m2 · 3 Chambres</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/gBy632">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378909/marli-biens/imagesBienMarli_imagesBienMarli_gBy632_0b8ffb93ed7b9a36244b13ac6823aba1.jpg" alt="Jadis, Besançon 25000" loading="lazy"></div>
+        <h3>Jadis</h3>
+        <div class="lieu">Besançon 25000 · Maison · 135m2 · sous sol complet</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/3Hf805">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378869/marli-biens/imagesBienMarli_imagesBienMarli_3Hf805_1ca8d3e94be6af9ffa19e40d29a6857a.jpg" alt="Les vaites, Besançon 25000" loading="lazy"></div>
+        <h3>Les vaites</h3>
+        <div class="lieu">Besançon 25000 · Appartement · 56m2 · 2 chambres</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/NLjS98">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378854/marli-biens/imagesBienMarli_imagesBienMarli_NLjS98_403fd5e7232c3fd5b8db7231d251fe2f.jpg" alt="LA DER, Besançon, Butte 25000" loading="lazy"></div>
+        <h3>LA DER</h3>
+        <div class="lieu">Besançon, Butte 25000 · Appartement · 50m2 · 3 pièces</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/duo698">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378806/marli-biens/imagesBienMarli_imagesBienMarli_duo698_ea8be710ab876540e54978dc5ad34b06.jpg" alt="VACUAS, Besançon 25000" loading="lazy"></div>
+        <h3>VACUAS</h3>
+        <div class="lieu">Besançon 25000 · Appartement · 64m2 · 2 Chambre</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+    </div>
+  </section>
+
+  <section class="vendus">
+    <span class="etiquette">9 biens vendus</span>
+    <h2>Vendus à Maîche et dans le Haut-Doubs</h2>
+    <div class="grille">
+      <a class="carte" href="https://marli-immobilier.com/bien/BvfM91">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378938/marli-biens/imagesBienMarli_imagesBienMarli_BvfM91_26f794513c26ee7d7a805853d53a92ea.jpg" alt="Oups!, Maîche 25120" loading="lazy"></div>
+        <h3>Oups!</h3>
+        <div class="lieu">Maîche 25120 · Appartement · 70m2 loi carrez · 85m2 au sol</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/xX2410">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761379152/marli-biens/imagesBienMarli_imagesBienMarli_xX2410_5051ef65dd5a55792437c7487b8d38fa.jpg" alt="COMPTE DOUBLE, Maîche 25120" loading="lazy"></div>
+        <h3>COMPTE DOUBLE</h3>
+        <div class="lieu">Maîche 25120 · Immeuble · 231m2 · 1 Maison 156m2</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/uKOa80">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761379141/marli-biens/imagesBienMarli_imagesBienMarli_uKOa80_63eaad128c8a4db2c0a1e0ea7c6b1548.jpg" alt="Stéphane, Maîche 25120" loading="lazy"></div>
+        <h3>Stéphane</h3>
+        <div class="lieu">Maîche 25120 · Appartement · 85m2 au sol · duplex</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/vnhH07">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378816/marli-biens/imagesBienMarli_imagesBienMarli_vnhH07_9710dc138abd38e0c12020d371f18df0.jpg" alt="Selon vous, Maîche 25120" loading="lazy"></div>
+        <h3>Selon vous</h3>
+        <div class="lieu">Maîche 25120 · Appartement · 70m2 loi Carrez · 85m2 au sol</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/L6u657">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378983/marli-biens/imagesBienMarli_imagesBienMarli_L6u657_451e7007b0ff8ce39484044eb3311e64.jpg" alt="D’artagnan, Maîche 25120" loading="lazy"></div>
+        <h3>D’artagnan</h3>
+        <div class="lieu">Maîche 25120 · Appartement · 92m2 · 3 pièces</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/DLAv17">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378972/marli-biens/imagesBienMarli_imagesBienMarli_DLAv17_b38b68da668fcb0022958226e704d7dd.jpg" alt="À vos calculettes, Maîche 25120" loading="lazy"></div>
+        <h3>À vos calculettes</h3>
+        <div class="lieu">Maîche 25120 · Immeuble · 278m2 loi Carrez · 310m2 au sol</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/E3SF01">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378917/marli-biens/imagesBienMarli_imagesBienMarli_E3SF01_032d3450d41a4e3ba1cb00139cd39155.jpg" alt="L‘histoire dans L’HISTOIRE, Maîche, Château Montalembert 25120" loading="lazy"></div>
+        <h3>L‘histoire dans L’HISTOIRE</h3>
+        <div class="lieu">Maîche, Château Montalembert 25120 · Appartement · 100m2 · Triplex</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/SrIg76">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378845/marli-biens/imagesBienMarli_imagesBienMarli_SrIg76_1e64c82d9a1192ba834370a35252e3b7.jpg" alt="Poutres et compagnie, Maîche 25120" loading="lazy"></div>
+        <h3>Poutres et compagnie</h3>
+        <div class="lieu">Maîche 25120 · Appartement · 55m2 loi Carrez · 70m2 au sol</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/fQOE04">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378826/marli-biens/imagesBienMarli_imagesBienMarli_fQOE04_8ec305d3b7d109495ee8aa1bd672c158.jpg" alt="Robe rouge, Maîche 25120" loading="lazy"></div>
+        <h3>Robe rouge</h3>
+        <div class="lieu">Maîche 25120 · Maison · 124m2 · 2 niveaux de 60m2 + sous sol complet</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+    </div>
+  </section>
+
+  <section class="vendus">
+    <span class="etiquette">6 biens vendus</span>
+    <h2>Vendus en Haute-Saône</h2>
+    <div class="grille">
+      <a class="carte" href="https://marli-immobilier.com/bien/ZQfd06">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378794/marli-biens/imagesBienMarli_imagesBienMarli_ZQfd06_13fb1c442b48e312dbc1958a38c628d9.jpg" alt="A vos calculettes Gray, Gray 70100" loading="lazy"></div>
+        <h3>A vos calculettes Gray</h3>
+        <div class="lieu">Gray 70100 · Immeuble · 380m2 · F1, F2, F3 , F5, F4</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/6fXs49">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378897/marli-biens/imagesBienMarli_imagesBienMarli_6fXs49_760be2a74bbfe98abc44020c50790fe0.jpg" alt="Héritage 4, Gray 70100" loading="lazy"></div>
+        <h3>Héritage 4</h3>
+        <div class="lieu">Gray 70100 · Appartement · 109m2 · 2 chambres</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/jf5c55">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761379019/marli-biens/imagesBienMarli_imagesBienMarli_jf5c55_8497ef348cc85e045634f9f2049e5371.jpg" alt="Héritage 5, Gray 70100" loading="lazy"></div>
+        <h3>Héritage 5</h3>
+        <div class="lieu">Gray 70100 · Appartement · 105 m2 · 2 chambres</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/vF2R56">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378883/marli-biens/imagesBienMarli_imagesBienMarli_vF2R56_ae7eaf5c791336ddbcdaee253b85434a.jpg" alt="Héritage 3, Gray 70100" loading="lazy"></div>
+        <h3>Héritage 3</h3>
+        <div class="lieu">Gray 70100 · Appartement · Duplex · 67 m2</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/sQz543">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378873/marli-biens/imagesBienMarli_imagesBienMarli_sQz543_0a5f1187a92ab063683490faf3194c5f.jpg" alt="Héritage 2, Gray 70100" loading="lazy"></div>
+        <h3>Héritage 2</h3>
+        <div class="lieu">Gray 70100 · Appartement · 35m2 · 1 Chambre/salon</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+      <a class="carte" href="https://marli-immobilier.com/bien/mDc682">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761378958/marli-biens/imagesBienMarli_imagesBienMarli_mDc682_95e5ffa404b4401e1c02ed173bf7508f.jpg" alt="Héritage 1, Gray 70100" loading="lazy"></div>
+        <h3>Héritage 1</h3>
+        <div class="lieu">Gray 70100 · Appartement · 65m2 · 1 chambres</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+    </div>
+  </section>
+
+  <section class="vendus">
+    <span class="etiquette">1 bien vendu</span>
+    <h2>Vendus ailleurs en Franche-Comté</h2>
+    <div class="grille">
+      <a class="carte" href="https://marli-immobilier.com/bien/ycWz37">
+        <div class="photo"><img src="https://res.cloudinary.com/dmsnf2wye/image/upload/f_auto,q_auto,c_fill,g_auto,w_640,h_800/v1761379236/marli-biens/imagesBienMarli_imagesBienMarli_ycWz37_945936bc4a23463b46c146929d33cf1f.jpg" alt="Le jardin de Simone, Abbenans 25340" loading="lazy"></div>
+        <h3>Le jardin de Simone</h3>
+        <div class="lieu">Abbenans 25340 · Maison · 150m² / 10 ares de terrain · 6 pièces</div>
+        <span class="badge">Vendu</span>
+        
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="lecture">
+      <span class="etiquette">Questions fréquentes</span>
+      <h2>Vos questions, nos réponses</h2>
+      <details><summary>Pourquoi publier les biens vendus ?</summary><p>Parce qu’une vente réussie est la meilleure preuve de savoir-faire. Chaque bien présenté ici a été estimé, raconté, visité et vendu avec Marli Immobilier.</p></details>
+      <details><summary>Mon bien ressemble à l’un de ceux-ci, combien vaut-il ?</summary><p>Demandez une estimation : elle est offerte et sans engagement. Néné Mar s’appuie sur les ventes comparables du secteur, dont celles de l’agence.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <p class="etiquette">Marli Immobilier près de chez vous</p>
+    <div class="secteurs">
+      <a href="https://marli-immobilier.com/immobilier/besancon">Immobilier Besançon</a>
+      <a href="https://marli-immobilier.com/immobilier/maiche-haut-doubs">Immobilier Maîche et Haut-Doubs</a>
+      <a href="https://marli-immobilier.com/immobilier/doubs">Immobilier Doubs</a>
+      <a href="https://marli-immobilier.com/immobilier/haute-saone">Immobilier Haute-Saône</a>
+      <a href="https://marli-immobilier.com/immobilier/jura">Immobilier Jura</a>
+      <a href="https://marli-immobilier.com/immobilier/estimation-besancon">Estimation à Besançon</a>
+      <a href="https://marli-immobilier.com/immobilier/estimation-maiche">Estimation à Maîche</a>
+      <a href="https://marli-immobilier.com/immobilier/biens-vendus">Nos biens vendus</a>
+    </div>
+    <p>Marli Immobilier, passeur d’histoires immobilières · 7 rue Henri Weil, 25000 Besançon · <a href="tel:+33688740621">06 88 74 06 21</a> · <a href="mailto:contact@marli-immobilier.com">contact@marli-immobilier.com</a></p>
+    <p><a href="https://marli-immobilier.com/honoraires">Honoraires</a> · <a href="https://marli-immobilier.com/mentions-legales">Mentions légales</a></p>
+  </footer>
+  
+</body>
+</html>

@@ -83,6 +83,21 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://marli-immobilier.com/immobilier/biens-vendus</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://marli-immobilier.com/immobilier/estimation-besancon</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://marli-immobilier.com/immobilier/estimation-maiche</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
 
   <url>
     <loc>https://marli-immobilier.com/bien/mwNl72</loc>
