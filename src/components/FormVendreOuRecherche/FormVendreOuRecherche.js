@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import styles from './FormVendreOuRecherche.module.scss'
+import { origine } from '../../utils/origine'
 // import ReCAPTCHA from 'react-google-recaptcha'
 
 function FormVendreOuRecherche({ context }) {
@@ -33,6 +34,7 @@ function FormVendreOuRecherche({ context }) {
     if (context === 'vendre') {
       const dataSelling = JSON.stringify({
         hp_marli: e.target.elements?.hp_marli?.value || '',
+        origine: origine(),
         localisation: localisation,
         typeBien: typeBien,
         superficie: superficie,
@@ -78,6 +80,7 @@ function FormVendreOuRecherche({ context }) {
     if (context === 'avis') {
       const dataWanted = JSON.stringify({
         hp_marli: e.target.elements?.hp_marli?.value || '',
+        origine: origine(),
         localisation: localisation,
         typeBien: typeBien,
         superficie: superficie,

@@ -546,7 +546,7 @@ export function pageEstimation(p, biens) {
       var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Envoi…';
       var d = {}; new FormData(f).forEach(function (v, k) { d[k] = v; });
       d.message = (d.message ? d.message + '\\n\\n' : '') + 'Demande envoyée depuis la page Estimation ${p.ville}.';
-      fetch('https://marli-backend.onrender.com/form/selling', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+      fetch('https://marli-backend.onrender.com/form/selling', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign(d, { origine: { arrivee: location.pathname + location.search, referrer: document.referrer, page: location.pathname } })) })
         .then(function (x) { if (!x.ok) throw new Error(); f.reset(); r.textContent = 'Merci ! Votre demande est bien envoyée. Néné Mar vous rappelle très vite pour convenir d’une visite.'; })
         .catch(function () { r.textContent = 'L’envoi n’a pas abouti. Réessayez ou appelez Néné Mar au ${TEL}.'; })
         .finally(function () { r.hidden = false; b.disabled = false; b.textContent = 'Demander mon estimation offerte'; });
@@ -812,7 +812,7 @@ export function pageOutil(prix) {
         message: (d.projet ? d.projet + '\\n\\n' : '') + 'Demande envoyée depuis l’outil « Combien vaut mon bien ? ».'
           + (choix ? '\\nÉtat indiqué : ' + etats[choix.etat] + '. Fourchette affichée : ' + choix.fourchette + '.' : '')
       };
-      fetch('https://marli-backend.onrender.com/form/selling', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) })
+      fetch('https://marli-backend.onrender.com/form/selling', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign(corps, { origine: { arrivee: location.pathname + location.search, referrer: document.referrer, page: location.pathname } })) })
         .then(function (x) { if (!x.ok) throw new Error(); f.reset(); r.textContent = 'Merci ! Votre demande est bien envoyée. Néné Mar vous rappelle très vite pour convenir d’une visite.'; })
         .catch(function () { r.textContent = 'L’envoi n’a pas abouti. Réessayez ou appelez Néné Mar au ${TEL}.'; })
         .finally(function () { r.hidden = false; b.disabled = false; b.textContent = 'Demander mon estimation offerte'; });

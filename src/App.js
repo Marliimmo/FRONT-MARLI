@@ -7,6 +7,7 @@ import Footer from './components/Footer/Footer'
 import ScrollToTopButton from './components/ScrollToTopButton/ScrollToTopButton'
 import CookieConsent from './components/CookieConsent/CookieConsent'
 import { initGA, logPageView } from './utils/analytics'
+import './utils/origine' // mémorise la page d'arrivée dès le chargement du site
 
 function App() {
   const location = useLocation()
