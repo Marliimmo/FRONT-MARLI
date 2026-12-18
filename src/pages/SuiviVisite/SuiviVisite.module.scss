@@ -1,0 +1,69 @@
+@import "../../assets/styles/variables";
+
+.page {
+  min-height: 70vh;
+  padding: calc(#{$hauteur-entete} + 72px) $marge-page 104px;
+}
+
+.cadre {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.titre {
+  margin: 16px 0 24px;
+  color: $blanc;
+  font-weight: 300;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.15;
+}
+
+.texte {
+  color: $texte-doux;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.7;
+
+  strong {
+    color: $blanc;
+    font-weight: 400;
+  }
+
+  a {
+    color: $blanc;
+  }
+}
+
+.message {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border-left: 2px solid $accent;
+  background-color: $surface;
+  color: $blanc;
+  font-weight: 300;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 36px;
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+  }
+}
+
+.aide {
+  margin-top: 48px;
+  color: $texte-discret;
+  font-size: 14px;
+
+  a {
+    color: $blanc;
+  }
+}

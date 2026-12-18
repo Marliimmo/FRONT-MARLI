@@ -1,0 +1,214 @@
+@import "../../assets/styles/variables";
+@import "../../assets/styles/formulaires";
+
+.fond {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(18, 18, 18, 0.99);
+  animation: visite-entree 0.35s ease both;
+  overflow-y: auto;
+}
+
+@keyframes visite-entree {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.barre {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px $marge-page;
+  background-color: rgba(18, 18, 18, 0.96);
+  font-family: $police-etiquette;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: $texte-discret;
+
+  button {
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: none;
+    color: $blanc;
+    font-size: 20px;
+    cursor: pointer;
+  }
+}
+
+.contenu {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px $marge-page 80px;
+  box-sizing: border-box;
+  color: $texte-doux;
+}
+
+.titre {
+  margin: 14px 0 18px;
+  color: $blanc;
+  font-weight: 300;
+  font-size: clamp(26px, 3.4vw, 40px);
+  line-height: 1.2;
+}
+
+.info {
+  color: $texte-doux;
+  font-weight: 300;
+  line-height: 1.6;
+
+  a {
+    color: $blanc;
+  }
+
+  button {
+    margin: 8px 0;
+  }
+}
+
+.erreur {
+  padding: 12px 16px;
+  border-left: 2px solid $accent;
+  background-color: $surface;
+  color: $blanc;
+}
+
+.jours {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px 0 14px;
+  scrollbar-width: thin;
+}
+
+.jour {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 68px;
+  padding: 12px 8px;
+  border: 1px solid $ligne;
+  background: transparent;
+  color: $texte-doux;
+  font-family: $police-etiquette;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color $transition-douce, background-color $transition-douce;
+
+  strong {
+    font-family: $police-texte;
+    font-weight: 300;
+    font-size: 24px;
+    color: $blanc;
+  }
+
+  &:hover {
+    border-color: $texte-discret;
+  }
+}
+
+.heures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.heure {
+  padding: 14px 8px;
+  border: 1px solid $ligne;
+  background: transparent;
+  color: $blanc;
+  font-family: $police-texte;
+  font-size: 16px;
+  font-weight: 300;
+  cursor: pointer;
+  transition: border-color $transition-douce, background-color $transition-douce;
+
+  &:hover {
+    border-color: $texte-discret;
+  }
+}
+
+.choisi,
+.choisi:hover {
+  border-color: $blanc;
+  background-color: $blanc;
+  color: $noir;
+
+  strong {
+    color: $noir;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.formulaire {
+  @include champs-marli;
+
+  // les boutons gardent le style du site (bouton-plein, bouton-contour)
+  .actions button {
+    min-height: 52px;
+  }
+  :global(.bouton-contour) {
+    background-color: transparent;
+    color: $blanc;
+  }
+}
+
+.deux {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+}
+
+.mention {
+  margin-top: -16px;
+  color: $texte-discret;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.merci {
+  p {
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  strong {
+    color: $blanc;
+    font-weight: 400;
+  }
+}
+
+@media (max-width: $ecran-mobile) {
+  .deux {
+    grid-template-columns: 1fr;
+  }
+}

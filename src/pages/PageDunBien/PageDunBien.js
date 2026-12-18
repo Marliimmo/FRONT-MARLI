@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import styles from './PageDunBien.module.scss'
 import { imageUrl, photosDuBien } from '../../utils/images'
@@ -9,6 +9,7 @@ import Visionneuse from '../../components/Refonte/Visionneuse'
 import BlocSerie from '../../components/Refonte/BlocSerie'
 import { cleSerie, racineSerie, trierSerie } from '../../components/Refonte/series'
 import { bienDeLaCopie, suivreBiens } from '../../utils/donnees'
+import DemandeVisite from '../../components/Refonte/DemandeVisite'
 
 const TELEPHONE = '06 88 74 06 21'
 const TELEPHONE_LIEN = 'tel:+33688740621'
@@ -62,6 +63,13 @@ function PageDunBien() {
   const [couvertureVerticale, setCouvertureVerticale] = useState(false)
   const [tousLesBiens, setTousLesBiens] = useState([])
   const [visionneuse, setVisionneuse] = useState(null)
+  const [demandeVisite, setDemandeVisite] = useState(false)
+  const { search } = useLocation()
+
+  // lien « ?visite=1 » (depuis le suivi d'une demande) : la fenêtre s'ouvre directement
+  useEffect(() => {
+    if (new URLSearchParams(search).get('visite') === '1') setDemandeVisite(true)
+  }, [search])
 
   useEffect(() => {
     let actif = true
@@ -279,9 +287,9 @@ function PageDunBien() {
             <span className={styles.encadrePrix}>{vue.prix}</span>
             <span className={styles.encadreInfos}>{vue.chiffres.slice(0, 2).join(' · ')}</span>
             {bien.status !== 'vendu' && (
-              <Link to='/nous-contacter' state={{ reference: bien.ref, titre: vue.titre }} className='bouton-plein'>
-                Organiser une visite
-              </Link>
+              <button type='button' className='bouton-plein' onClick={() => setDemandeVisite(true)}>
+                Demander une visite
+              </button>
             )}
             <div className={styles.encadreContact}>
               <span>Néné Mar, Marli Immobilier</span>
@@ -393,9 +401,9 @@ function PageDunBien() {
           <p className={styles.finPhrase}>Ce lieu vous parle ?</p>
           <p className={styles.finTexte}>Venez le découvrir et écrire la suite de son histoire.</p>
           <div className={styles.finBoutons}>
-            <Link to='/nous-contacter' state={{ reference: bien.ref, titre: vue.titre }} className='bouton-plein'>
-              Organiser une visite
-            </Link>
+            <button type='button' className='bouton-plein' onClick={() => setDemandeVisite(true)}>
+              Demander une visite
+            </button>
             <a href={TELEPHONE_LIEN} className='bouton-contour'>
               {TELEPHONE}
             </a>
@@ -407,9 +415,9 @@ function PageDunBien() {
       {bien.status !== 'vendu' && (
         <div className={styles.barreMobile}>
           <span>{vue.prix}</span>
-          <Link to='/nous-contacter' state={{ reference: bien.ref, titre: vue.titre }} className='bouton-plein'>
+          <button type='button' className='bouton-plein' onClick={() => setDemandeVisite(true)}>
             Visiter
-          </Link>
+          </button>
         </div>
       )}
 
@@ -421,6 +429,10 @@ function PageDunBien() {
           noirEtBlanc={vue.vendu}
           onFermer={() => setVisionneuse(null)}
         />
+      )}
+
+      {demandeVisite && bien.status !== 'vendu' && (
+        <DemandeVisite reference={bien.ref} titre={vue.titre} fermer={() => setDemandeVisite(false)} />
       )}
     </>
   )

@@ -11,6 +11,7 @@ import MentionsLegales from './pages/MentionsLegales/MentionsLegales'
 import Honoraires from './pages/Honoraires/Honoraires'
 import APropos from './pages/A_Propos/A_Propos'
 import PageIntrouvable from './pages/PageIntrouvable/PageIntrouvable'
+import SuiviVisite from './pages/SuiviVisite/SuiviVisite'
 
 const router = createBrowserRouter([
   {
@@ -27,6 +28,7 @@ const router = createBrowserRouter([
       { path: '/mentions-legales', element: <MentionsLegales /> },
       { path: '/honoraires', element: <Honoraires /> },
       { path: '/a-propos', element: <APropos /> },
+      { path: '/visite/:jeton', element: <SuiviVisite /> },
       { path: '*', element: <PageIntrouvable /> },
     ]
   }
