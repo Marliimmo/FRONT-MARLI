@@ -103,7 +103,7 @@ async function verifierDonnees() {
     }
   }
 
-  for (const [chemin, libelle] of [['/bien/get-wanteds', 'avis de recherche'], ['/user/reviews', 'avis clients'], ['/article/get-articles', 'articles du dashboard']]) {
+  for (const [chemin, libelle] of [['/bien/get-wanteds', 'avis de recherche'], ['/user/reviews', 'avis clients'], ['/article/get-articles', 'articles du dashboard'], ['/visite/creneaux', 'créneaux de visite en ligne']]) {
     try {
       const x = await demander(`${API}${chemin}`)
       if (!x.ok) erreurs.push(`Les ${libelle} sont indisponibles (HTTP ${x.status}).`)
