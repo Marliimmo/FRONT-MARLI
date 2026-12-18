@@ -12,7 +12,7 @@ import tls from 'node:tls'
 const SITE = process.env.MARLI_SITE_URL || 'https://marli-immobilier.com'
 const API = process.env.MARLI_API_URL || 'https://marli-backend.onrender.com'
 const DASHBOARD = process.env.MARLI_DASHBOARD_URL || 'https://marli-dashboard-zeta.vercel.app'
-const PAGES = ['/', '/acheter', '/vendre', '/avis-de-recherche', '/actualite', '/a-propos', '/nous-contacter', '/honoraires', '/mentions-legales', '/sitemap.xml', '/robots.txt', '/rss.xml']
+const PAGES = ['/', '/acheter', '/vendre', '/avis-de-recherche', '/actualite', '/a-propos', '/nous-contacter', '/honoraires', '/mentions-legales', '/sitemap.xml', '/robots.txt', '/rss.xml', '/immobilier/besancon', '/immobilier/maiche-haut-doubs', '/immobilier/doubs', '/immobilier/haute-saone', '/immobilier/jura']
 
 const erreurs = []
 const alertes = []
@@ -120,6 +120,7 @@ async function verifierSite(enVente) {
     try {
       const r = await demander(SITE + p)
       if (!r.ok) erreurs.push(`La page ${SITE}${p} répond ${r.status}.`)
+      else if (p.startsWith('/immobilier/') && !(await r.text()).includes('application/ld+json')) erreurs.push(`La page ${SITE}${p} n'affiche pas son contenu de référencement.`)
     } catch (e) {
       erreurs.push(`La page ${SITE}${p} ne répond pas (${e.message}).`)
     }
