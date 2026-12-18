@@ -181,6 +181,13 @@ const STYLE = `<style>
   .chiffres { display: flex; flex-wrap: wrap; gap: 24px 56px; margin: 8px 0 28px; }
   .chiffres div { display: flex; flex-direction: column; }
   .chiffres strong { color: #fff; font-weight: 300; font-size: 44px; line-height: 1.1; }
+  table.prix { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 16px; }
+  table.prix th { text-align: left; font-family: 'Jost', sans-serif; font-weight: 400; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #A8A8A8; padding: 10px 12px 10px 0; border-bottom: 1px solid #3A3A3A; }
+  table.prix td { padding: 12px 12px 12px 0; border-bottom: 1px solid #2A2A2A; color: #fff; }
+  .note { font-size: 14px; color: #A8A8A8; }
+  #resultat h2#r-fourchette { font-size: clamp(30px, 4vw, 48px); margin-bottom: 8px; }
+  #resultat form { margin-top: 18px; }
+  @media (max-width: 750px) { table.prix { font-size: 14px; } table.prix th:nth-child(3), table.prix td:nth-child(3) { display: none; } }
   @media (max-width: 750px) { .deux { grid-template-columns: 1fr; } }
   @media (max-width: 750px) { header nav { display: none; } section { padding: 56px 6%; } }
 </style>`;
@@ -224,6 +231,9 @@ const PIED = `<footer>
       <a href="${SITE}/immobilier/estimation-besancon">Estimation à Besançon</a>
       <a href="${SITE}/immobilier/estimation-maiche">Estimation à Maîche</a>
       <a href="${SITE}/immobilier/biens-vendus">Nos biens vendus</a>
+      <a href="${SITE}/immobilier/combien-vaut-mon-bien">Combien vaut mon bien ?</a>
+      <a href="${SITE}/immobilier/prix-immobilier-besancon">Prix immobilier Besançon</a>
+      <a href="${SITE}/immobilier/prix-immobilier-maiche">Prix immobilier Maîche</a>
     </div>
     <p>Marli Immobilier, passeur d’histoires immobilières · 7 rue Henri Weil, 25000 Besançon · <a href="${TEL_LIEN}">${TEL}</a> · <a href="mailto:contact@marli-immobilier.com">contact@marli-immobilier.com</a></p>
     <p><a href="${SITE}/honoraires">Honoraires</a> · <a href="${SITE}/mentions-legales">Mentions légales</a></p>
@@ -362,6 +372,7 @@ export function pageSecteur(s, biens) {
       <p>Néné Mar visite votre bien, l’estime à partir des ventes récentes du secteur et vous explique comment elle le présentera. Une seule interlocutrice, de l’estimation à la signature chez le notaire.</p>
       <div class="boutons">
         <a class="bouton plein" href="${estimation ? `${SITE}/immobilier/${estimation.slug}` : `${SITE}/vendre`}">Faire estimer mon bien</a>
+        <a class="bouton" href="${SITE}/immobilier/combien-vaut-mon-bien">Estimer en ligne</a>
         <a class="bouton" href="${TEL_LIEN}">${TEL}</a>
       </div>
     </div>
@@ -513,6 +524,7 @@ export function pageEstimation(p, biens) {
         <p class="retour" id="retour" hidden></p>
       </form>
       <p>Vous préférez parler ? Appelez Néné Mar au <a href="${TEL_LIEN}">${TEL}</a>.</p>
+      <p>Envie d’un premier ordre de grandeur ? <a href="${SITE}/immobilier/combien-vaut-mon-bien">Estimez votre bien en ligne</a> ou consultez les <a href="${SITE}/immobilier/prix-immobilier-${p.ville === 'Maîche' ? 'maiche' : 'besancon'}">prix de l’immobilier à ${esc(p.ville)}</a>.</p>
     </div>
   </section>
 
@@ -549,6 +561,272 @@ export function pageEstimation(p, biens) {
     etiquette: 'Estimation offerte',
     accroche: 'Le juste prix de votre bien, expliqué, sans engagement.',
     image,
+    ld,
+    corps,
+    script,
+  });
+}
+
+// ---------- Prix de l'immobilier (données DVF) et outil « Combien vaut mon bien ? »
+export const PAGES_PRIX = [
+  { slug: 'prix-immobilier-besancon', secteur: 'besancon', code: '25056', ville: 'Besançon', estimation: 'estimation-besancon', voisinesTitre: 'Les communes du Grand Besançon' },
+  { slug: 'prix-immobilier-maiche', secteur: 'maiche-haut-doubs', code: '25356', ville: 'Maîche', estimation: 'estimation-maiche', voisinesTitre: 'Les communes du Haut-Doubs' },
+];
+export const PAGE_OUTIL = 'combien-vaut-mon-bien';
+
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const moisAnnee = (iso) => { const d = new Date(`${iso}T00:00:00Z`); return `${MOIS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+const eur = (n) => `${Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g, ' ')} €`;
+const nb = (n) => Number(n).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
+const m2 = (s) => (s ? `${eur(s.m)} /m²` : 'non significatif');
+
+function tableauPrix(lignes) {
+  return `<table class="prix">
+        <thead><tr>${lignes[0].map((c) => `<th>${c}</th>`).join('')}</tr></thead>
+        <tbody>
+          ${lignes.slice(1).map((l) => `<tr>${l.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n          ')}
+        </tbody>
+      </table>`;
+}
+
+export function pagePrix(p, prix, biens) {
+  const c = prix && prix.communes[p.code];
+  if (!c) return null;
+  const s = SECTEURS.find((x) => x.slug === p.secteur);
+  const url = `${SITE}/immobilier/${p.slug}`;
+  const periode = `de ${moisAnnee(prix.periode.debut)} à ${moisAnnee(prix.periode.fin)}`;
+  const voisines = Object.entries(prix.communes)
+    .filter(([code, x]) => code !== p.code && s.filtre({ localisation: `${x.nom} ${x.cp}` }))
+    .sort((a, b) => b[1].ventes - a[1].ventes)
+    .slice(0, 15);
+  const vendus = biens.filter((b) => b.status === 'vendu' && s.filtre(b));
+  const image = s.image || imageDe(vendus, `${SITE}/immobilier/besancon.jpg`);
+  const annees = Object.entries(c.annees || {}).sort();
+  const faq = [
+    ['D’où viennent ces prix ?', `Des ventes réellement signées chez les notaires, publiées par l’administration fiscale (base DVF). Nous retenons les ventes d’une seule maison ou d’un seul appartement, avec sa surface habitable, ${periode}.`],
+    ['Que signifie la fourchette ?', 'La moitié des ventes se situe dans cette fourchette : un quart des biens s’est vendu moins cher, un quart plus cher. Le prix médian est celui du milieu.'],
+    ['Pourquoi mon bien peut-il valoir plus ou moins ?', 'L’étage, la vue, l’état, l’extérieur, le stationnement, la copropriété ou le diagnostic énergétique font varier le prix bien au-delà de la moyenne. Seule une visite permet de les prendre en compte.'],
+    ['Ces prix sont-ils à jour ?', `Ils sont recalculés chaque mois. Les ventes sont publiées avec quelques mois de décalage : la dernière vente prise en compte date de ${moisAnnee(prix.periode.fin)}.`],
+  ];
+  const ld = [fil(url, `Prix de l’immobilier à ${p.ville}`), faqLd(faq)];
+
+  const cles = `<div class="chiffres">
+        ${c.appartement ? `<div><strong>${eur(c.appartement.m)}</strong><span class="etiquette">le m² en appartement</span></div>` : ''}
+        ${c.maison ? `<div><strong>${eur(c.maison.m)}</strong><span class="etiquette">le m² en maison</span></div>` : ''}
+        <div><strong>${nb(c.ventes)}</strong><span class="etiquette">ventes analysées</span></div>
+      </div>`;
+  const lignesType = [['Type de bien', 'Prix médian', 'La moitié des ventes entre', 'Ventes']];
+  for (const [t, nom] of [['appartement', 'Appartement'], ['maison', 'Maison']]) {
+    const x = c[t];
+    if (x) lignesType.push([nom + (x.elargi ? ' *' : ''), m2(x), `${eur(x.b)} et ${eur(x.h)} /m²`, x.n]);
+  }
+  const pieces = c.appartement && c.appartement.pieces;
+  const lignesPieces = pieces ? [['Appartement', 'Prix médian', 'La moitié des ventes entre', 'Ventes'],
+    ...Object.entries(pieces).map(([k, x]) => [k === '5+' ? '5 pièces et plus' : `${k} pièce${k === '1' ? '' : 's'}`, m2(x), `${eur(x.b)} et ${eur(x.h)} /m²`, x.n])] : null;
+  const lignesAnnees = annees.length >= 2 ? [['Année', 'Appartement', 'Maison'], ...annees.map(([a, x]) => [a, x.appartement ? `${eur(x.appartement)} /m²` : 'non significatif', x.maison ? `${eur(x.maison)} /m²` : 'non significatif'])] : null;
+  const lignesVoisines = voisines.length ? [['Commune', 'Appartement', 'Maison'], ...voisines.map(([, x]) => [esc(x.nom), x.appartement ? `${m2(x.appartement)}${x.appartement.elargi ? ' *' : ''}` : 'non significatif', x.maison ? `${m2(x.maison)}${x.maison.elargi ? ' *' : ''}` : 'non significatif'])] : null;
+
+  const corps = `<section>
+    <div class="lecture">
+      <p>Combien se vendent réellement les appartements et les maisons à ${esc(p.ville)} ? Voici les prix des ventes signées chez les notaires ${periode}, mis à jour chaque mois par Marli Immobilier.</p>
+      ${cles}
+      ${tableauPrix(lignesType)}
+      <div class="boutons">
+        <a class="bouton plein" href="${SITE}/immobilier/${PAGE_OUTIL}">Estimer mon bien en ligne</a>
+        <a class="bouton" href="${SITE}/immobilier/${p.estimation}">Estimation précise offerte</a>
+      </div>
+    </div>
+  </section>
+
+  ${lignesPieces ? `<section>
+    <div class="lecture">
+      <span class="etiquette">Appartements</span>
+      <h2>Le prix selon la taille de l’appartement</h2>
+      ${tableauPrix(lignesPieces)}
+    </div>
+  </section>` : ''}
+
+  ${lignesAnnees ? `<section>
+    <div class="lecture">
+      <span class="etiquette">Évolution</span>
+      <h2>Le prix médian année après année</h2>
+      ${tableauPrix(lignesAnnees)}
+      <p class="note">Années complètes ou partielles selon les ventes publiées. Une année avec peu de ventes peut varier fortement.</p>
+    </div>
+  </section>` : ''}
+
+  ${lignesVoisines ? `<section>
+    <div class="lecture">
+      <span class="etiquette">Autour de ${esc(p.ville)}</span>
+      <h2>${esc(p.voisinesTitre)}</h2>
+      ${tableauPrix(lignesVoisines)}
+      <p class="note">* Peu de ventes dans la commune : prix calculé sur les ventes des communes situées à moins de 10 km.</p>
+    </div>
+  </section>` : ''}
+
+  <section>
+    <div class="lecture">
+      <span class="etiquette">Au-delà des moyennes</span>
+      <h2>Le prix de votre bien, lui, est unique</h2>
+      <p>Une moyenne ne dit rien de la lumière d’un séjour, d’une vue sur la citadelle, d’une cave voûtée ou d’un jardin bien exposé. Néné Mar visite votre bien et vous remet une estimation argumentée, offerte et sans engagement.</p>
+      <div class="boutons">
+        <a class="bouton plein" href="${SITE}/immobilier/${p.estimation}">Demander mon estimation offerte</a>
+        <a class="bouton" href="${TEL_LIEN}">${TEL}</a>
+      </div>
+    </div>
+  </section>
+
+  ${blocFaq(faq)}
+
+  <section>
+    <div class="lecture"><p class="note">Source : ${esc(prix.source)}. Calcul Marli Immobilier, mis à jour le ${new Date(`${prix.maj}T00:00:00Z`).toLocaleDateString('fr-FR', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' })}.</p></div>
+  </section>`;
+  return gabarit({
+    url,
+    title: `Prix immobilier à ${p.ville} : prix au m² des appartements et maisons | Marli Immobilier`,
+    description: `Prix au m² à ${p.ville} : ${c.appartement ? `${eur(c.appartement.m)} en appartement` : ''}${c.appartement && c.maison ? ', ' : ''}${c.maison ? `${eur(c.maison.m)} en maison` : ''}, d’après ${nb(c.ventes)} ventes notariales. Fourchettes, évolution et communes voisines, mis à jour chaque mois.`,
+    h1: `Prix de l’immobilier à ${p.ville}`,
+    etiquette: 'Prix au m², ventes réelles',
+    accroche: `Ce que se vendent vraiment les appartements et les maisons à ${p.ville}.`,
+    image,
+    ld,
+    corps,
+  });
+}
+
+export function pageOutil(prix) {
+  if (!prix) return null;
+  const url = `${SITE}/immobilier/${PAGE_OUTIL}`;
+  const faq = [
+    ['Comment la fourchette est-elle calculée ?', 'À partir des ventes de maisons et d’appartements signées chez les notaires dans votre commune au cours des deux dernières années (base DVF publiée par l’administration fiscale). Quand la commune compte trop peu de ventes, nous utilisons celles des communes situées à moins de 10 km.'],
+    ['Est-ce une estimation fiable ?', 'C’est un ordre de grandeur. L’état, l’étage, la vue, l’extérieur ou le diagnostic énergétique peuvent faire varier le prix bien au-delà de cette fourchette. Pour un prix juste, rien ne remplace une visite : elle est offerte.'],
+    ['Mes informations sont-elles enregistrées ?', 'Non, le calcul se fait sur cette page. Vos coordonnées ne nous sont transmises que si vous demandez l’estimation précise.'],
+  ];
+  const ld = [fil(url, 'Combien vaut mon bien ?'), faqLd(faq)];
+  const corps = `<section id="outil">
+    <div class="lecture">
+      <p>Indiquez la commune, le type de bien et sa surface : vous obtenez tout de suite une fourchette de prix, calculée sur les ventes réellement signées chez les notaires autour de chez vous.</p>
+      <form id="calcul">
+        <div class="deux">
+          <div><label for="o-commune">Commune *</label><input id="o-commune" list="o-communes" required placeholder="ex. Besançon" autocomplete="off"><datalist id="o-communes"></datalist></div>
+          <div><label for="o-type">Type de bien *</label><select id="o-type" required><option value="appartement">Appartement</option><option value="maison">Maison</option></select></div>
+          <div><label for="o-surface">Surface habitable (m²) *</label><input id="o-surface" type="number" min="9" max="1000" required inputmode="numeric"></div>
+          <div><label for="o-pieces">Nombre de pièces</label><select id="o-pieces"><option value="">Choisir</option><option>1</option><option>2</option><option>3</option><option>4</option><option value="5">5 et plus</option></select></div>
+          <div><label for="o-etat">État général</label><select id="o-etat"><option value="moyen">Bon état</option><option value="bas">Travaux à prévoir</option><option value="haut">Refait à neuf ou d’exception</option></select></div>
+        </div>
+        <button class="bouton plein" type="submit">Voir la fourchette de prix</button>
+        <p class="retour" id="o-erreur" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="resultat" hidden>
+    <div class="lecture">
+      <span class="etiquette">Votre estimation indicative</span>
+      <h2 id="r-fourchette"></h2>
+      <p id="r-detail"></p>
+      <p class="note">Fourchette statistique : elle ne tient compte ni de l’étage, ni de la vue, ni de l’extérieur, ni du diagnostic énergétique. Pour un prix juste, Néné Mar vient voir votre bien.</p>
+      <span class="etiquette">Estimation précise, offerte</span>
+      <h2>Recevoir l’estimation de Néné Mar</h2>
+      <form id="contact">
+        <input type="text" name="hp_marli" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="deux">
+          <div><label for="c-nom">Nom et prénom *</label><input id="c-nom" name="name" required autocomplete="name"></div>
+          <div><label for="c-tel">Téléphone *</label><input id="c-tel" name="phone" type="tel" required autocomplete="tel"></div>
+        </div>
+        <label for="c-mail">E-mail *</label><input id="c-mail" name="email" type="email" required autocomplete="email">
+        <label for="c-adresse">Adresse du bien</label><input id="c-adresse" name="adresse" autocomplete="street-address">
+        <label for="c-message">Votre projet</label><textarea id="c-message" name="projet" placeholder="Vos délais, ce qui fait le charme du bien…"></textarea>
+        <button class="bouton plein" type="submit">Demander mon estimation offerte</button>
+        <p class="retour" id="c-retour" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  ${blocFaq(faq)}
+
+  <section>
+    <div class="lecture"><p class="note">Source des prix : ${esc(prix.source)}, ventes ${`de ${moisAnnee(prix.periode.debut)} à ${moisAnnee(prix.periode.fin)}`}. Calcul Marli Immobilier.</p>
+    <p class="note">Voir aussi : <a href="${SITE}/immobilier/prix-immobilier-besancon">prix de l’immobilier à Besançon</a> · <a href="${SITE}/immobilier/prix-immobilier-maiche">prix de l’immobilier à Maîche</a></p></div>
+  </section>`;
+  const script = `<script>
+  (function () {
+    var donnees = null, choix = null;
+    var norm = function (s) { return String(s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+    var eur = function (n) { return Math.round(n).toLocaleString('fr-FR') + ' €'; };
+    var mille = function (n) { return Math.round(n / 1000) * 1000; };
+    var MOIS = ${JSON.stringify(MOIS)};
+    var mois = function (iso) { var d = new Date(iso + 'T00:00:00Z'); return MOIS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+    fetch('/donnees/prix.json').then(function (r) { return r.json(); }).then(function (d) {
+      donnees = d;
+      var dl = document.getElementById('o-communes');
+      Object.keys(d.communes).map(function (k) { return d.communes[k]; })
+        .sort(function (a, b) { return b.ventes - a.ventes; })
+        .forEach(function (c) { var o = document.createElement('option'); o.value = c.nom + (c.cp ? ' (' + c.cp + ')' : ''); dl.appendChild(o); });
+    });
+    var trouver = function (saisie) {
+      var s = norm(saisie.replace(/\\(.*\\)/, ''));
+      var cp = (saisie.match(/\\d{5}/) || [])[0];
+      var liste = Object.keys(donnees.communes).map(function (k) { return donnees.communes[k]; });
+      return liste.filter(function (c) { return norm(c.nom) === s && (!cp || c.cp === cp); })[0]
+        || liste.filter(function (c) { return norm(c.nom) === s; })[0]
+        || liste.filter(function (c) { return norm(c.nom).indexOf(s) === 0; }).sort(function (a, b) { return b.ventes - a.ventes; })[0];
+    };
+    document.getElementById('calcul').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = document.getElementById('o-erreur'); err.hidden = true;
+      if (!donnees) { err.textContent = 'Les prix se chargent, réessayez dans un instant.'; err.hidden = false; return; }
+      var c = trouver(document.getElementById('o-commune').value);
+      var type = document.getElementById('o-type').value;
+      var surface = parseFloat(document.getElementById('o-surface').value);
+      var pieces = document.getElementById('o-pieces').value;
+      var etat = document.getElementById('o-etat').value;
+      var st = c && c[type];
+      if (!st) {
+        err.textContent = c ? 'Trop peu de ventes de ce type autour de ' + c.nom + ' pour un calcul fiable. Demandez directement une estimation offerte à Néné Mar au 06 88 74 06 21.'
+          : 'Commune introuvable dans le Doubs, la Haute-Saône ou le Jura. Choisissez-la dans la liste proposée.';
+        err.hidden = false; return;
+      }
+      if (type === 'appartement' && pieces && st.pieces) { var k = pieces === '5' ? '5+' : pieces; if (st.pieces[k]) st = st.pieces[k]; }
+      var bas = etat === 'haut' ? st.m : st.b, haut = etat === 'bas' ? st.m : st.h;
+      var lo = mille(bas * surface), hi = mille(haut * surface);
+      document.getElementById('r-fourchette').textContent = 'Entre ' + eur(lo) + ' et ' + eur(hi);
+      document.getElementById('r-detail').textContent = 'Pour ' + (type === 'maison' ? 'une maison' : 'un appartement') + ' de ' + surface + ' m² à ' + c.nom
+        + ', d’après ' + st.n + ' ventes ' + (st.elargi ? 'dans un rayon de ' + st.elargi + ' km' : 'dans la commune')
+        + ' de ' + mois(donnees.periode.debut) + ' à ' + mois(donnees.periode.fin) + '. Prix médian : ' + eur(st.m) + ' le m².';
+      choix = { commune: c.nom + (c.cp ? ' ' + c.cp : ''), type: type, surface: surface, pieces: pieces, etat: etat, fourchette: eur(lo) + ' à ' + eur(hi) };
+      var r = document.getElementById('resultat'); r.hidden = false;
+      r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('contact').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, b = f.querySelector('button'), r = document.getElementById('c-retour');
+      b.disabled = true; b.textContent = 'Envoi…';
+      var d = {}; new FormData(f).forEach(function (v, k) { d[k] = v; });
+      var etats = { bas: 'travaux à prévoir', moyen: 'bon état', haut: 'refait à neuf ou d’exception' };
+      var corps = {
+        hp_marli: d.hp_marli, name: d.name, email: d.email, phone: d.phone,
+        localisation: (d.adresse ? d.adresse + ', ' : '') + (choix ? choix.commune : ''),
+        typeBien: choix ? (choix.type === 'maison' ? 'Maison' : 'Appartement') : '',
+        superficie: choix ? String(choix.surface) : '', pieces: choix && choix.pieces ? choix.pieces : '',
+        message: (d.projet ? d.projet + '\\n\\n' : '') + 'Demande envoyée depuis l’outil « Combien vaut mon bien ? ».'
+          + (choix ? '\\nÉtat indiqué : ' + etats[choix.etat] + '. Fourchette affichée : ' + choix.fourchette + '.' : '')
+      };
+      fetch('https://marli-backend.onrender.com/form/selling', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) })
+        .then(function (x) { if (!x.ok) throw new Error(); f.reset(); r.textContent = 'Merci ! Votre demande est bien envoyée. Néné Mar vous rappelle très vite pour convenir d’une visite.'; })
+        .catch(function () { r.textContent = 'L’envoi n’a pas abouti. Réessayez ou appelez Néné Mar au ${TEL}.'; })
+        .finally(function () { r.hidden = false; b.disabled = false; b.textContent = 'Demander mon estimation offerte'; });
+    });
+  })();
+  </script>`;
+  return gabarit({
+    url,
+    title: 'Combien vaut mon bien ? Estimation immobilière en ligne gratuite | Marli Immobilier',
+    description: 'Estimez en ligne le prix de votre appartement ou de votre maison à Besançon, Maîche, dans le Doubs, la Haute-Saône ou le Jura, d’après les ventes notariales récentes. Gratuit et immédiat.',
+    h1: 'Combien vaut mon bien ?',
+    etiquette: 'Estimation en ligne, gratuite',
+    accroche: 'Une première fourchette de prix en quelques secondes, d’après les ventes réelles autour de chez vous.',
+    image: `${SITE}/immobilier/besancon.jpg`,
     ld,
     corps,
     script,

@@ -12,7 +12,7 @@ import tls from 'node:tls'
 const SITE = process.env.MARLI_SITE_URL || 'https://marli-immobilier.com'
 const API = process.env.MARLI_API_URL || 'https://marli-backend.onrender.com'
 const DASHBOARD = process.env.MARLI_DASHBOARD_URL || 'https://marli-dashboard-zeta.vercel.app'
-const PAGES = ['/', '/acheter', '/vendre', '/avis-de-recherche', '/actualite', '/a-propos', '/nous-contacter', '/honoraires', '/mentions-legales', '/sitemap.xml', '/robots.txt', '/rss.xml', '/immobilier/besancon', '/immobilier/maiche-haut-doubs', '/immobilier/doubs', '/immobilier/haute-saone', '/immobilier/jura', '/immobilier/biens-vendus', '/immobilier/estimation-besancon', '/immobilier/estimation-maiche']
+const PAGES = ['/', '/acheter', '/vendre', '/avis-de-recherche', '/actualite', '/a-propos', '/nous-contacter', '/honoraires', '/mentions-legales', '/sitemap.xml', '/robots.txt', '/rss.xml', '/immobilier/besancon', '/immobilier/maiche-haut-doubs', '/immobilier/doubs', '/immobilier/haute-saone', '/immobilier/jura', '/immobilier/biens-vendus', '/immobilier/estimation-besancon', '/immobilier/estimation-maiche', '/immobilier/combien-vaut-mon-bien', '/immobilier/prix-immobilier-besancon', '/immobilier/prix-immobilier-maiche', '/donnees/prix.json']
 
 const erreurs = []
 const alertes = []

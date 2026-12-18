@@ -30,10 +30,13 @@ function Footer() {
             <a href='/immobilier/doubs'>Tout le Doubs</a>
             <a href='/immobilier/haute-saone'>Haute-Saône</a>
             <a href='/immobilier/jura'>Jura, jusqu’à Lons-le-Saunier</a>
+            <a href='/immobilier/prix-immobilier-besancon'>Prix immobilier à Besançon</a>
+            <a href='/immobilier/prix-immobilier-maiche'>Prix immobilier à Maîche</a>
           </div>
 
           <div className={styles.colonne}>
             <span className='etiquette'>Infos utiles</span>
+            <a href='/immobilier/combien-vaut-mon-bien'>Combien vaut mon bien ?</a>
             <a href='/immobilier/estimation-besancon'>Estimation offerte</a>
             <a href='/immobilier/biens-vendus'>Nos biens vendus</a>
             <Link to='/honoraires'>Nos honoraires</Link>

@@ -7,7 +7,7 @@
 // Un article est publié quand sa date de publication est atteinte. Un article modifié dans le
 // dashboard est régénéré ; un article supprimé du dashboard est retiré du site.
 // Options : --dry-run (ne rien écrire), --force (ignorer les dates), --sitemap (régénérer le sitemap).
-import { SECTEURS, PAGES_VENDEURS, pageSecteur, pageVendus, pageEstimation } from './secteurs.mjs';
+import { SECTEURS, PAGES_VENDEURS, PAGES_PRIX, PAGE_OUTIL, pageSecteur, pageVendus, pageEstimation, pagePrix, pageOutil } from './secteurs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -127,7 +127,8 @@ function updateSitemap(index, biens = null) {
   }
   // pages des secteurs (référencement local)
   xml = xml.replace(/\s*<url>\s*<loc>[^<]*\/immobilier\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
-  const entriesSecteurs = [...SECTEURS, ...PAGES_VENDEURS].map((s) => `
+  const avecPrix = fs.existsSync(path.join(ROOT, 'public/donnees/prix.json'));
+  const entriesSecteurs = [...SECTEURS, ...PAGES_VENDEURS, ...(avecPrix ? [...PAGES_PRIX, { slug: PAGE_OUTIL }] : [])].map((s) => `
   <url>
     <loc>${SITE}/immobilier/${s.slug}</loc>
     <changefreq>weekly</changefreq>
@@ -351,10 +352,17 @@ async function syncBiens() {
     ...SECTEURS.map((s) => [s.slug, () => pageSecteur(s, publics)]),
     ...PAGES_VENDEURS.map((p) => [p.slug, () => (p.secteur ? pageEstimation(p, publics) : pageVendus(publics))]),
   ];
+  // prix au m² (données DVF recalculées chaque mois par prix-dvf.mjs)
+  const fichierPrix = path.join(ROOT, 'public/donnees/prix.json');
+  const prix = fs.existsSync(fichierPrix) ? JSON.parse(fs.readFileSync(fichierPrix, 'utf8')) : null;
+  if (prix) {
+    pagesLocales.push(...PAGES_PRIX.map((p) => [p.slug, () => pagePrix(p, prix, publics)]), [PAGE_OUTIL, () => pageOutil(prix)]);
+  }
   for (const [slug, fabriquer] of pagesLocales) {
     const dossier = path.join(SECTEURS_DIR, slug);
     const f = path.join(dossier, 'index.html');
     const contenu = fabriquer();
+    if (!contenu) continue;
     if (fs.existsSync(f) && fs.readFileSync(f, 'utf8') === contenu) continue;
     if (!DRY) { fs.mkdirSync(dossier, { recursive: true }); fs.writeFileSync(f, contenu); }
     changed++;

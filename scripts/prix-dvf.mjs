@@ -153,8 +153,10 @@ async function principal() {
   const finDate = new Date(`${fin}T00:00:00Z`);
   const debutDate = new Date(finDate);
   debutDate.setUTCMonth(debutDate.getUTCMonth() - 24);
-  const debut = debutDate.toISOString().slice(0, 10);
-  const recentes = ventes.filter((v) => v.date > debut);
+  const limite = debutDate.toISOString().slice(0, 10);
+  const recentes = ventes.filter((v) => v.date > limite);
+  debutDate.setUTCDate(debutDate.getUTCDate() + 1);
+  const debut = debutDate.toISOString().slice(0, 10); // premier jour inclus
 
   // centre de chaque commune (moyenne des ventes géolocalisées)
   const centres = new Map();

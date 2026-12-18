@@ -83,6 +83,11 @@ function Vendre() {
             </Apparition>
           ))}
         </ol>
+        <Apparition className={styles.estimationTitre}>
+          <a href='/immobilier/combien-vaut-mon-bien' className='lien-souligne'>
+            Une première idée du prix ? Estimez votre bien en ligne
+          </a>
+        </Apparition>
       </section>
 
       {/* La méthode */}
