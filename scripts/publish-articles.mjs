@@ -7,7 +7,7 @@
 // Un article est publié quand sa date de publication est atteinte. Un article modifié dans le
 // dashboard est régénéré ; un article supprimé du dashboard est retiré du site.
 // Options : --dry-run (ne rien écrire), --force (ignorer les dates), --sitemap (régénérer le sitemap).
-import { SECTEURS, PAGES_VENDEURS, PAGES_PRIX, PAGE_OUTIL, PAGE_SUCCESSION, pageSecteur, pageVendus, pageEstimation, pagePrix, pageOutil, pageSuccession } from './secteurs.mjs';
+import { definirAvis, SECTEURS, PAGES_VENDEURS, PAGES_PRIX, PAGE_OUTIL, PAGE_SUCCESSION, pageSecteur, pageVendus, pageEstimation, pagePrix, pageOutil, pageSuccession } from './secteurs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -323,6 +323,16 @@ async function syncBiens() {
   const biens = await fetchBiens();
   if (!biens) { log('⚠ API injoignable : fiches des biens non régénérées cette fois-ci.'); return { biens: null, changed: 0 }; }
   const publics = biens.filter((b) => b.ref && b.status !== 'non-disponible');
+  // avis clients validés dans le dashboard, affichés sur les pages pour les vendeurs
+  try {
+    const r = await fetch(`${API}/user/reviews`, { signal: AbortSignal.timeout(60_000) });
+    if (r.ok) {
+      const avis = await r.json();
+      if (Array.isArray(avis)) definirAvis(avis);
+    }
+  } catch (e) {
+    log(`Avis clients non lus : ${e.message}`);
+  }
   let changed = 0;
   const ecrire = (file, contenu) => {
     const f = path.join(BIENS_DIR, file);

@@ -126,6 +126,28 @@ export const SECTEURS = [
   },
 ];
 
+// ---------- Avis clients (validés dans le dashboard)
+let AVIS = [];
+export const definirAvis = (liste) => {
+  AVIS = (liste || [])
+    .filter((a) => a && a.description && Number(a.stars) >= 4)
+    .sort((a, b) => Number(b.stars) - Number(a.stars) || String(b.description).length - String(a.description).length);
+};
+const etoiles = (n) => '★'.repeat(Math.round(Number(n) || 0)) + '☆'.repeat(5 - Math.round(Number(n) || 0));
+const blocAvis = (titre = 'Ils nous ont fait confiance') => (AVIS.length ? `<section>
+    <div class="lecture">
+      <span class="etiquette">Avis clients</span>
+      <h2>${esc(titre)}</h2>
+      <div class="avis">
+        ${AVIS.slice(0, 4).map((a) => `<figure>
+          <div class="etoiles" aria-label="${Number(a.stars)} sur 5">${etoiles(a.stars)}</div>
+          <blockquote>${esc(String(a.description).trim())}</blockquote>
+          <figcaption>${esc(a.pseudo)}</figcaption>
+        </figure>`).join('\n        ')}
+      </div>
+    </div>
+  </section>` : '');
+
 // ---------- Gabarit
 const STYLE = `<style>
   * { box-sizing: border-box; }
@@ -165,6 +187,11 @@ const STYLE = `<style>
   .secteurs { display: flex; flex-wrap: wrap; gap: 10px 26px; }
   footer { padding: 48px 6%; background: #000; font-size: 14px; color: #A8A8A8; }
   footer a { color: #fff; }
+  .avis { display: grid; gap: 22px; }
+  .avis figure { margin: 0; padding: 22px 24px; background: #2A2A2A; }
+  .avis .etoiles { color: #C9824F; letter-spacing: 3px; }
+  .avis blockquote { margin: 10px 0; color: #fff; white-space: pre-line; }
+  .avis figcaption { font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #A8A8A8; }
   form { max-width: 760px; }
   label { display: block; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #A8A8A8; }
   input, select, textarea { width: 100%; margin: 6px 0 30px; padding: 12px 0; border: 0; border-bottom: 1px solid #3A3A3A; background: transparent; color: #fff; font: 300 16px 'Montserrat', sans-serif; outline: none; }
@@ -445,6 +472,8 @@ export function pageVendus(biens) {
     </div>
   </section>`).join('\n\n  ')}
 
+  ${blocAvis('Ce que disent nos clients')}
+
   ${blocFaq(faq)}`;
   return gabarit({
     url,
@@ -547,6 +576,8 @@ export function pageEstimation(p, biens) {
   </section>
 
   ${blocFormulaire(p.ville)}
+
+  ${blocAvis()}
 
   ${vendus.length ? `<section class="vendus">
     <span class="etiquette">Ils nous ont fait confiance</span>
@@ -682,6 +713,8 @@ export function pagePrix(p, prix, biens) {
     </div>
   </section>
 
+  ${blocAvis('Ils nous ont confié leur vente')}
+
   ${blocFaq(faq)}
 
   <section>
@@ -748,6 +781,8 @@ export function pageOutil(prix) {
       </form>
     </div>
   </section>
+
+  ${blocAvis('Ils nous ont fait confiance')}
 
   ${blocFaq(faq)}
 
@@ -922,6 +957,8 @@ export function pageSuccession(biens) {
   </section>
 
   ${blocFormulaire('', 'Faire estimer le bien de la succession')}
+
+  ${blocAvis('Des familles nous ont fait confiance')}
 
   ${blocFaq(faq)}
 
