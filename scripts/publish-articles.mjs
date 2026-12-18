@@ -7,7 +7,7 @@
 // Un article est publié quand sa date de publication est atteinte. Un article modifié dans le
 // dashboard est régénéré ; un article supprimé du dashboard est retiré du site.
 // Options : --dry-run (ne rien écrire), --force (ignorer les dates), --sitemap (régénérer le sitemap).
-import { SECTEURS, PAGES_VENDEURS, PAGES_PRIX, PAGE_OUTIL, pageSecteur, pageVendus, pageEstimation, pagePrix, pageOutil } from './secteurs.mjs';
+import { SECTEURS, PAGES_VENDEURS, PAGES_PRIX, PAGE_OUTIL, PAGE_SUCCESSION, pageSecteur, pageVendus, pageEstimation, pagePrix, pageOutil, pageSuccession } from './secteurs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -128,7 +128,7 @@ function updateSitemap(index, biens = null) {
   // pages des secteurs (référencement local)
   xml = xml.replace(/\s*<url>\s*<loc>[^<]*\/immobilier\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
   const avecPrix = fs.existsSync(path.join(ROOT, 'public/donnees/prix.json'));
-  const entriesSecteurs = [...SECTEURS, ...PAGES_VENDEURS, ...(avecPrix ? [...PAGES_PRIX, { slug: PAGE_OUTIL }] : [])].map((s) => `
+  const entriesSecteurs = [...SECTEURS, ...PAGES_VENDEURS, { slug: PAGE_SUCCESSION }, ...(avecPrix ? [...PAGES_PRIX, { slug: PAGE_OUTIL }] : [])].map((s) => `
   <url>
     <loc>${SITE}/immobilier/${s.slug}</loc>
     <changefreq>weekly</changefreq>
@@ -351,6 +351,7 @@ async function syncBiens() {
   const pagesLocales = [
     ...SECTEURS.map((s) => [s.slug, () => pageSecteur(s, publics)]),
     ...PAGES_VENDEURS.map((p) => [p.slug, () => (p.secteur ? pageEstimation(p, publics) : pageVendus(publics))]),
+    [PAGE_SUCCESSION, () => pageSuccession(publics)],
   ];
   // prix au m² (données DVF recalculées chaque mois par prix-dvf.mjs)
   const fichierPrix = path.join(ROOT, 'public/donnees/prix.json');

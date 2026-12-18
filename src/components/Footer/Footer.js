@@ -39,6 +39,7 @@ function Footer() {
             <a href='/immobilier/combien-vaut-mon-bien'>Combien vaut mon bien ?</a>
             <a href='/immobilier/estimation-besancon'>Estimation offerte</a>
             <a href='/immobilier/biens-vendus'>Nos biens vendus</a>
+            <a href='/immobilier/vendre-apres-une-succession'>Vendre après une succession</a>
             <Link to='/honoraires'>Nos honoraires</Link>
             <Link to='/a-propos'>L’agence</Link>
             <Link to='/nous-contacter'>Nous contacter</Link>

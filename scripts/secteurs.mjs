@@ -232,6 +232,7 @@ const PIED = `<footer>
       <a href="${SITE}/immobilier/estimation-maiche">Estimation à Maîche</a>
       <a href="${SITE}/immobilier/biens-vendus">Nos biens vendus</a>
       <a href="${SITE}/immobilier/combien-vaut-mon-bien">Combien vaut mon bien ?</a>
+      <a href="${SITE}/immobilier/vendre-apres-une-succession">Vendre après une succession</a>
       <a href="${SITE}/immobilier/prix-immobilier-besancon">Prix immobilier Besançon</a>
       <a href="${SITE}/immobilier/prix-immobilier-maiche">Prix immobilier Maîche</a>
     </div>
@@ -458,6 +459,47 @@ export function pageVendus(biens) {
   });
 }
 
+
+// Formulaire d'estimation (pages Estimation et Succession) : envoyé à /form/selling, avec l'origine de la visite
+const blocFormulaire = (villeDefaut = '', titre = 'Parlez-nous de votre bien') => `<section id="formulaire">
+    <div class="lecture">
+      <span class="etiquette">Estimation offerte</span>
+      <h2>${esc(titre)}</h2>
+      <form id="estimation">
+        <input type="text" name="hp_marli" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="deux">
+          <div><label for="e-lieu">Adresse ou commune *</label><input id="e-lieu" name="localisation" required value="${esc(villeDefaut)}"></div>
+          <div><label for="e-type">Type de bien *</label><select id="e-type" name="typeBien" required><option value="">Choisir</option><option>Appartement</option><option>Maison</option><option>Immeuble</option><option>Local commercial</option><option>Terrain</option><option>Autre</option></select></div>
+          <div><label for="e-surface">Surface (m²)</label><input id="e-surface" name="superficie" inputmode="numeric"></div>
+          <div><label for="e-pieces">Nombre de pièces</label><input id="e-pieces" name="pieces" inputmode="numeric"></div>
+          <div><label for="e-nom">Nom et prénom *</label><input id="e-nom" name="name" required autocomplete="name"></div>
+          <div><label for="e-tel">Téléphone *</label><input id="e-tel" name="phone" type="tel" required autocomplete="tel"></div>
+        </div>
+        <label for="e-mail">E-mail *</label><input id="e-mail" name="email" type="email" required autocomplete="email">
+        <label for="e-message">Votre projet</label><textarea id="e-message" name="message" placeholder="Vos délais, l’état du bien, ce qui vous y attache…"></textarea>
+        <button class="bouton plein" type="submit">Demander mon estimation offerte</button>
+        <p class="retour" id="retour" hidden></p>
+      </form>
+      <p>Vous préférez parler ? Appelez Néné Mar au <a href="${TEL_LIEN}">${TEL}</a>.</p>
+      <p>Envie d’un premier ordre de grandeur ? <a href="${SITE}/immobilier/combien-vaut-mon-bien">Estimez votre bien en ligne</a> ou consultez les <a href="${SITE}/immobilier/prix-immobilier-${villeDefaut === 'Maîche' ? 'maiche' : 'besancon'}">prix de l’immobilier à ${villeDefaut === 'Maîche' ? 'Maîche' : 'Besançon'}</a>.</p>
+    </div>
+  </section>`;
+const scriptFormulaire = (libelle) => `<script>
+  (function () {
+    var f = document.getElementById('estimation'), r = document.getElementById('retour');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Envoi…';
+      var d = {}; new FormData(f).forEach(function (v, k) { d[k] = v; });
+      d.message = (d.message ? d.message + '\\n\\n' : '') + 'Demande envoyée depuis ${libelle}.';
+      fetch('https://marli-backend.onrender.com/form/selling', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign(d, { origine: { arrivee: location.pathname + location.search, referrer: document.referrer, page: location.pathname } })) })
+        .then(function (x) { if (!x.ok) throw new Error(); f.reset(); r.textContent = 'Merci ! Votre demande est bien envoyée. Néné Mar vous rappelle très vite pour convenir d’une visite.'; })
+        .catch(function () { r.textContent = 'L’envoi n’a pas abouti. Réessayez ou appelez Néné Mar au ${TEL}.'; })
+        .finally(function () { r.hidden = false; b.disabled = false; b.textContent = 'Demander mon estimation offerte'; });
+    });
+  })();
+  </script>`;
+
 // ---------- Estimation, par ville
 export function pageEstimation(p, biens) {
   const s = SECTEURS.find((x) => x.slug === p.secteur);
@@ -504,29 +546,7 @@ export function pageEstimation(p, biens) {
     </div>
   </section>
 
-  <section id="formulaire">
-    <div class="lecture">
-      <span class="etiquette">Estimation offerte</span>
-      <h2>Parlez-nous de votre bien</h2>
-      <form id="estimation">
-        <input type="text" name="hp_marli" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <div class="deux">
-          <div><label for="e-lieu">Adresse ou commune *</label><input id="e-lieu" name="localisation" required value="${esc(p.ville)}"></div>
-          <div><label for="e-type">Type de bien *</label><select id="e-type" name="typeBien" required><option value="">Choisir</option><option>Appartement</option><option>Maison</option><option>Immeuble</option><option>Local commercial</option><option>Terrain</option><option>Autre</option></select></div>
-          <div><label for="e-surface">Surface (m²)</label><input id="e-surface" name="superficie" inputmode="numeric"></div>
-          <div><label for="e-pieces">Nombre de pièces</label><input id="e-pieces" name="pieces" inputmode="numeric"></div>
-          <div><label for="e-nom">Nom et prénom *</label><input id="e-nom" name="name" required autocomplete="name"></div>
-          <div><label for="e-tel">Téléphone *</label><input id="e-tel" name="phone" type="tel" required autocomplete="tel"></div>
-        </div>
-        <label for="e-mail">E-mail *</label><input id="e-mail" name="email" type="email" required autocomplete="email">
-        <label for="e-message">Votre projet</label><textarea id="e-message" name="message" placeholder="Vos délais, l’état du bien, ce qui vous y attache…"></textarea>
-        <button class="bouton plein" type="submit">Demander mon estimation offerte</button>
-        <p class="retour" id="retour" hidden></p>
-      </form>
-      <p>Vous préférez parler ? Appelez Néné Mar au <a href="${TEL_LIEN}">${TEL}</a>.</p>
-      <p>Envie d’un premier ordre de grandeur ? <a href="${SITE}/immobilier/combien-vaut-mon-bien">Estimez votre bien en ligne</a> ou consultez les <a href="${SITE}/immobilier/prix-immobilier-${p.ville === 'Maîche' ? 'maiche' : 'besancon'}">prix de l’immobilier à ${esc(p.ville)}</a>.</p>
-    </div>
-  </section>
+  ${blocFormulaire(p.ville)}
 
   ${vendus.length ? `<section class="vendus">
     <span class="etiquette">Ils nous ont fait confiance</span>
@@ -538,21 +558,7 @@ export function pageEstimation(p, biens) {
   </section>` : ''}
 
   ${blocFaq(faq)}`;
-  const script = `<script>
-  (function () {
-    var f = document.getElementById('estimation'), r = document.getElementById('retour');
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Envoi…';
-      var d = {}; new FormData(f).forEach(function (v, k) { d[k] = v; });
-      d.message = (d.message ? d.message + '\\n\\n' : '') + 'Demande envoyée depuis la page Estimation ${p.ville}.';
-      fetch('https://marli-backend.onrender.com/form/selling', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign(d, { origine: { arrivee: location.pathname + location.search, referrer: document.referrer, page: location.pathname } })) })
-        .then(function (x) { if (!x.ok) throw new Error(); f.reset(); r.textContent = 'Merci ! Votre demande est bien envoyée. Néné Mar vous rappelle très vite pour convenir d’une visite.'; })
-        .catch(function () { r.textContent = 'L’envoi n’a pas abouti. Réessayez ou appelez Néné Mar au ${TEL}.'; })
-        .finally(function () { r.hidden = false; b.disabled = false; b.textContent = 'Demander mon estimation offerte'; });
-    });
-  })();
-  </script>`;
+  const script = scriptFormulaire(`la page Estimation ${p.ville}`);
   return gabarit({
     url,
     title: `Estimation immobilière à ${p.ville}, offerte et sans engagement | Marli Immobilier`,
@@ -830,5 +836,110 @@ export function pageOutil(prix) {
     ld,
     corps,
     script,
+  });
+}
+
+// ---------- Vendre après une succession (informations vérifiées sur service-public.fr, notaires.fr, impots.gouv.fr, BOFiP, décembre 2026)
+export const PAGE_SUCCESSION = 'vendre-apres-une-succession';
+
+export function pageSuccession(biens) {
+  const url = `${SITE}/immobilier/${PAGE_SUCCESSION}`;
+  const vendus = biens.filter((b) => b.status === 'vendu');
+  const image = `${SITE}/immobilier/besancon.jpg`;
+  const faq = [
+    ['Peut-on vendre avant la fin de la succession ?', 'Oui, sans attendre le partage. Il faut en revanche que le notaire ait établi l’attestation de propriété au nom des héritiers et que tous soient d’accord. La vente peut d’ailleurs servir à régler les droits de succession.'],
+    ['Un héritier refuse de vendre, que faire ?', 'La vente d’un bien indivis demande en principe l’accord de tous. Les héritiers qui détiennent au moins les deux tiers des droits peuvent toutefois demander au tribunal d’ordonner la vente, sauf exceptions (démembrement de propriété, héritier absent ou protégé). En cas d’urgence, et dans l’intérêt commun, le juge peut aussi autoriser un héritier à vendre seul.'],
+    ['Un héritier peut-il vendre seulement sa part ?', 'Oui. S’il la vend à une personne extérieure, il doit d’abord notifier son projet aux autres héritiers par commissaire de justice, avec le prix et les conditions. Ils ont un mois pour racheter sa part à ces conditions.'],
+    ['Faut-il vider la maison avant de vendre ?', 'Ce n’est pas obligatoire, mais un bien vidé et rangé se visite et se vend mieux. Néné Mar vous aide à décider de ce qui vaut la peine d’être fait, et de ce qui ne l’est pas, avant la mise en vente.'],
+    ['Y aura-t-il une plus-value à payer ?', 'Pour un bien hérité, la plus-value se calcule à partir de la valeur indiquée dans la déclaration de succession, et la durée de détention court à partir du décès. Si le bien est vendu peu de temps après, à un prix proche de cette valeur, la plus-value est souvent faible. Votre notaire fera le calcul exact.'],
+    ['Nous habitons loin de Besançon, comment faire ?', 'C’est fréquent. Néné Mar peut organiser les visites, rencontrer les diagnostiqueurs et suivre le dossier avec le notaire, en vous tenant informés à chaque étape. Vous ne vous déplacez que si vous le souhaitez.'],
+  ];
+  const ld = [
+    fil(url, 'Vendre après une succession'),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: 'Vendre un bien immobilier après une succession à Besançon et dans le Doubs',
+      inLanguage: 'fr-FR',
+      dateModified: new Date().toISOString().slice(0, 10),
+      author: { '@type': 'Organization', name: 'Marli Immobilier', url: SITE },
+      publisher: { '@type': 'Organization', name: 'Marli Immobilier', url: SITE },
+      mainEntityOfPage: url,
+    },
+    faqLd(faq),
+    agence('Besançon, Doubs, Haute-Saône, Jura'),
+  ];
+  const corps = `<section>
+    <div class="lecture">
+      <p>Vendre la maison ou l’appartement d’un parent disparu ne ressemble à aucune autre vente. Il y a les démarches avec le notaire, l’accord entre héritiers, les délais fiscaux, et tout ce que le lieu porte de souvenirs. Cette page rassemble l’essentiel à savoir, dans l’ordre où les choses se présentent.</p>
+      <p>Chez Marli Immobilier, nous accompagnons des familles dans ce moment, à Besançon, à Maîche, dans le Doubs, en Haute-Saône et dans le Jura. Néné Mar prend le temps d’écouter, d’expliquer, et de proposer un prix juste qui met tout le monde d’accord.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="lecture">
+      <span class="etiquette">Les étapes</span>
+      <h2>Vendre un bien hérité, étape par étape</h2>
+      <ol class="etapes">
+        <li><strong>Le notaire ouvre la succession</strong>Il identifie les héritiers dans un acte de notoriété, puis établit l’attestation de propriété immobilière, qui transfère le bien du défunt aux héritiers. Elle est publiée au service de la publicité foncière : sans elle, la vente ne peut pas être enregistrée.</li>
+        <li><strong>La déclaration de succession, dans les six mois</strong>Pour un décès en France métropolitaine, elle doit être déposée dans les six mois suivant le décès, et les droits de succession sont payés au moment du dépôt. Sous conditions, ce paiement peut être fractionné ou différé : votre notaire vous le dira.</li>
+        <li><strong>L’accord entre héritiers</strong>Tant que le partage n’est pas fait, le bien appartient à tous les héritiers ensemble : c’est l’indivision. Le vendre demande en principe l’accord de chacun.</li>
+        <li><strong>Une estimation juste</strong>La valeur du bien figure dans la déclaration de succession et sert plus tard de base au calcul de la plus-value. Une estimation argumentée, fondée sur les ventes récentes, aide aussi les héritiers à s’accorder sur un prix.</li>
+        <li><strong>La préparation et la vente</strong>Diagnostics obligatoires, tri et vidage si vous le souhaitez, photos, visites, offres, compromis puis acte de vente chez le notaire.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="lecture">
+      <span class="etiquette">Plusieurs héritiers</span>
+      <h2>Quand tout le monde n’est pas d’accord</h2>
+      <p>La vente d’un bien en indivision exige en principe l’unanimité. Deux voies existent quand elle n’est pas possible : les héritiers qui détiennent au moins les deux tiers des droits peuvent demander au tribunal d’ordonner la vente, et, en cas d’urgence et dans l’intérêt commun, le juge peut autoriser un héritier à vendre seul. Un héritier peut aussi vendre sa propre part, après l’avoir proposée aux autres, ou demander le partage pour sortir de l’indivision.</p>
+      <p>Avant d’en arriver là, une estimation claire et partagée suffit souvent à rapprocher les points de vue. Néné Mar peut présenter son estimation à l’ensemble des héritiers, ensemble ou séparément.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="lecture">
+      <span class="etiquette">La fiscalité en bref</span>
+      <h2>Ce que la vente peut coûter</h2>
+      <p>Pour un bien reçu par succession, la plus-value est la différence entre le prix de vente et la valeur retenue dans la déclaration de succession. La durée de détention, qui réduit l’impôt année après année, se compte à partir du décès. Les frais de vente, comme la commission de l’agence ou les diagnostics, se déduisent du prix de vente sur justificatifs. L’exonération de résidence principale ne vaut que si le bien était la résidence principale de l’héritier qui vend, pas seulement celle du défunt. Votre notaire chiffrera précisément votre situation.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="lecture">
+      <span class="etiquette">Notre accompagnement</span>
+      <h2>Ce que Marli Immobilier fait pour vous</h2>
+      <ol class="etapes">
+        <li><strong>Une estimation offerte et argumentée</strong>Utile pour la déclaration de succession comme pour mettre les héritiers d’accord sur un prix.</li>
+        <li><strong>Une seule interlocutrice pour toute la famille</strong>Néné Mar tient chaque héritier informé, et travaille avec votre notaire.</li>
+        <li><strong>Des visites sans vous</strong>Si vous habitez loin, nous gardons les clés, organisons les diagnostics et les visites, et vous rendons compte de chacune.</li>
+        <li><strong>Le bien raconté avec respect</strong>Chaque maison a une histoire. Nous la présentons avec soin, pour que les acquéreurs la poursuivent.</li>
+      </ol>
+      ${vendus.length ? `<p>Marli Immobilier a déjà vendu ${vendus.length} biens en Franche-Comté. <a href="${SITE}/immobilier/biens-vendus">Découvrir nos ventes</a>.</p>` : ''}
+    </div>
+  </section>
+
+  ${blocFormulaire('', 'Faire estimer le bien de la succession')}
+
+  ${blocFaq(faq)}
+
+  <section>
+    <div class="lecture">
+      <p class="note">Informations générales à jour en décembre 2026, qui ne remplacent pas les conseils de votre notaire. Sources : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1296">service-public.gouv.fr, indivision entre héritiers</a> · <a href="https://www.notaires.fr/fr/faq/je-souhaite-vendre-un-bien-immobilier-dont-jai-herite-recemment-un-agent-immobilier-ma-parle-dune-attestation-de-propriete-etablie-par-le-notaire-est-ce-un-document-obligatoire">notaires.fr, attestation de propriété</a> · <a href="https://www.impots.gouv.fr/particulier/questions/dois-je-faire-une-declaration-de-succession-en-cas-de-deces-dun-proche">impots.gouv.fr, déclaration de succession</a> · <a href="https://www.impots.gouv.fr/particulier/plus-values-imposees">impots.gouv.fr, plus-values immobilières</a>.</p>
+    </div>
+  </section>`;
+  return gabarit({
+    url,
+    title: 'Vendre une maison après une succession à Besançon et dans le Doubs | Marli Immobilier',
+    description: 'Vendre un bien hérité à Besançon ou dans le Doubs : attestation du notaire, délai de six mois, accord entre héritiers, plus-value. Les étapes expliquées simplement, et une estimation offerte.',
+    h1: 'Vendre un bien après une succession',
+    etiquette: 'Succession et héritage',
+    accroche: 'Les démarches expliquées simplement, et une seule interlocutrice pour toute la famille.',
+    image,
+    ld,
+    corps,
+    script: scriptFormulaire('la page Vendre après une succession'),
   });
 }
