@@ -79,11 +79,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marli-immobilier.com/bien/l1I250</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://marli-immobilier.com/bien/dKo257</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -110,6 +105,11 @@
   </url>
   <url>
     <loc>https://marli-immobilier.com/bien/YMc747</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://marli-immobilier.com/bien/l1I250</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
