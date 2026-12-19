@@ -9,6 +9,21 @@
       "source": "/marli-immobilier/",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/immobilier/maiche-haut-doubs",
+      "destination": "/immobilier/haut-doubs",
+      "permanent": true
+    },
+    {
+      "source": "/immobilier/estimation-maiche",
+      "destination": "/immobilier/estimation-besancon",
+      "permanent": true
+    },
+    {
+      "source": "/immobilier/prix-immobilier-maiche",
+      "destination": "/immobilier/prix-immobilier-besancon",
+      "permanent": true
     }
   ],
   "rewrites": [

@@ -1,4 +1,4 @@
-// Pages de référencement local : une page par secteur (Besançon, Maîche et Haut-Doubs, Doubs,
+// Pages de référencement local : une page par secteur (Besançon, Haut-Doubs, Doubs,
 // Haute-Saône, Jura), en HTML statique lisible par tous les moteurs et les assistants IA.
 // Régénérées chaque heure avec les biens du moment (publish-articles.mjs).
 
@@ -51,22 +51,22 @@ export const SECTEURS = [
     ],
   },
   {
-    slug: 'maiche-haut-doubs',
-    court: 'Maîche et Haut-Doubs',
-    nom: 'Maîche et le Haut-Doubs',
-    title: 'Immobilier à Maîche et dans le Haut-Doubs : biens à vendre | Marli Immobilier',
-    description: 'Appartements, maisons et biens de caractère à vendre à Maîche et dans le Haut-Doubs, près de la frontière suisse. Marli Immobilier : estimation offerte, visites en ligne, vente sur mesure.',
-    h1: 'Immobilier à Maîche et dans le Haut-Doubs',
-    accroche: 'Sur le plateau, à quelques kilomètres de la Suisse, des lieux qui ont une histoire.',
+    slug: 'haut-doubs',
+    court: 'Haut-Doubs',
+    nom: 'le Haut-Doubs',
+    title: 'Immobilier dans le Haut-Doubs : maisons et appartements à vendre | Marli Immobilier',
+    description: 'Maisons, appartements et biens de caractère à vendre dans le Haut-Doubs, près de la frontière suisse. Marli Immobilier, agence indépendante à Besançon : estimation offerte, visites en ligne.',
+    h1: 'Immobilier dans le Haut-Doubs',
+    accroche: 'Des plateaux à la frontière suisse, des lieux qui ont une histoire.',
     filtre: (b) => HAUT_DOUBS_CP.includes(cp(b.localisation)) || HAUT_DOUBS.test(norm(b.localisation)),
     texte: [
-      'Sur le plateau de Maîche, à quelques kilomètres de la frontière suisse, l’immobilier a un caractère bien à lui : demeures anciennes du centre-bourg, appartements aménagés dans des bâtisses chargées d’histoire, maisons comtoises et fermes rénovées entourées de pâturages.',
-      'Le Haut-Doubs attire des familles et de nombreux travailleurs frontaliers qui rejoignent chaque jour la Suisse voisine. Maîche, Charquemont, Damprichard, Le Russey, Morteau ou Pontarlier offrent commerces, écoles et nature, à distance raisonnable de l’emploi.',
-      'Marli Immobilier connaît bien Maîche : l’agence y a déjà accompagné de nombreuses ventes, de l’appartement de centre-bourg aux dépendances du château Montalembert. Néné Mar organise les visites selon vos horaires, y compris le samedi, et suit chaque dossier jusqu’à la signature.',
+      'Dans le Haut-Doubs, à quelques kilomètres de la frontière suisse, l’immobilier a un caractère bien à lui : demeures anciennes de centre-bourg, appartements aménagés dans des bâtisses chargées d’histoire, maisons comtoises et fermes rénovées entourées de pâturages.',
+      'Le Haut-Doubs attire des familles et de nombreux travailleurs frontaliers qui rejoignent chaque jour la Suisse voisine. Pontarlier, Morteau, Maîche, Villers-le-Lac, Charquemont ou Le Russey offrent commerces, écoles et nature, à distance raisonnable de l’emploi.',
+      'Marli Immobilier, agence indépendante installée à Besançon, accompagne vendeurs et acquéreurs dans tout le Haut-Doubs. Néné Mar organise les visites selon vos horaires, y compris le samedi, et suit chaque dossier jusqu’à la signature.',
     ],
     faq: [
       ['Accompagnez-vous les acquéreurs qui travaillent en Suisse ?', 'Oui. Beaucoup de nos acquéreurs du Haut-Doubs sont frontaliers. Les visites s’organisent selon vos horaires, et vous pouvez réserver un créneau en ligne depuis la page de chaque bien.'],
-      ['Combien vaut mon bien à Maîche ?', 'Chaque bien est différent. Néné Mar vous propose une estimation offerte et sans engagement, fondée sur les ventes récentes du plateau et sur ce qui fait la valeur de votre bien.'],
+      ['Combien vaut mon bien dans le Haut-Doubs ?', 'Chaque bien est différent. Néné Mar vous propose une estimation offerte et sans engagement, fondée sur les ventes récentes du secteur et sur ce qui fait la valeur de votre bien.'],
       ['Vendez-vous aussi des locaux commerciaux et des immeubles ?', 'Oui : murs commerciaux, immeubles de rapport et programmes, en plus des maisons et des appartements.'],
     ],
   },
@@ -75,16 +75,16 @@ export const SECTEURS = [
     court: 'Doubs',
     nom: 'le Doubs',
     title: 'Immobilier dans le Doubs : maisons et appartements à vendre | Marli Immobilier',
-    description: 'Biens immobiliers à vendre dans le Doubs : Besançon, Grand Besançon, Maîche et Haut-Doubs. Marli Immobilier, agence indépendante à Besançon. Estimation offerte.',
+    description: 'Biens immobiliers à vendre dans le Doubs : Besançon, Grand Besançon, vallée du Doubs et Haut-Doubs. Marli Immobilier, agence indépendante à Besançon. Estimation offerte.',
     h1: 'Immobilier dans le Doubs',
-    accroche: 'De la Boucle de Besançon au plateau de Maîche, un même soin pour chaque histoire.',
+    accroche: 'De la Boucle de Besançon aux plateaux du Haut-Doubs, un même soin pour chaque histoire.',
     filtre: estDoubs,
     texte: [
       'Le Doubs réunit des paysages et des marchés immobiliers très différents : Besançon et son centre historique, les communes du Grand Besançon et leurs maisons avec jardin, la vallée du Doubs, puis le Haut-Doubs et ses villes proches de la Suisse.',
       'Marli Immobilier, agence indépendante installée à Besançon, accompagne vendeurs et acquéreurs dans tout le département. Chaque bien est raconté, photographié avec soin et présenté aux acquéreurs qui lui correspondent, y compris ceux qui ont déposé un avis de recherche auprès de l’agence.',
     ],
     faq: [
-      ['Où intervient Marli Immobilier dans le Doubs ?', 'À Besançon et dans le Grand Besançon, dans la vallée du Doubs, à Maîche et dans tout le Haut-Doubs.'],
+      ['Où intervient Marli Immobilier dans le Doubs ?', 'À Besançon et dans le Grand Besançon, dans la vallée du Doubs et dans tout le Haut-Doubs.'],
       ['Comment vendre mon bien avec Marli Immobilier ?', 'Tout commence par une estimation offerte. Viennent ensuite la mise en valeur du bien (photos, récit, diffusion), les visites, la négociation et l’accompagnement jusqu’à la signature.'],
     ],
   },
@@ -236,7 +236,6 @@ const carte = (b) => {
 export const PAGES_VENDEURS = [
   { slug: 'biens-vendus' },
   { slug: 'estimation-besancon', secteur: 'besancon', ville: 'Besançon', zone: 'à Besançon et dans le Grand Besançon' },
-  { slug: 'estimation-maiche', secteur: 'maiche-haut-doubs', ville: 'Maîche', zone: 'à Maîche et dans le Haut-Doubs' },
 ];
 
 const ENTETE = `<header>
@@ -256,12 +255,10 @@ const PIED = `<footer>
     <div class="secteurs">
       ${SECTEURS.map((x) => `<a href="${SITE}/immobilier/${x.slug}">Immobilier ${esc(x.court)}</a>`).join('\n      ')}
       <a href="${SITE}/immobilier/estimation-besancon">Estimation à Besançon</a>
-      <a href="${SITE}/immobilier/estimation-maiche">Estimation à Maîche</a>
       <a href="${SITE}/immobilier/biens-vendus">Nos biens vendus</a>
       <a href="${SITE}/immobilier/combien-vaut-mon-bien">Combien vaut mon bien ?</a>
       <a href="${SITE}/immobilier/vendre-apres-une-succession">Vendre après une succession</a>
       <a href="${SITE}/immobilier/prix-immobilier-besancon">Prix immobilier Besançon</a>
-      <a href="${SITE}/immobilier/prix-immobilier-maiche">Prix immobilier Maîche</a>
     </div>
     <p>Marli Immobilier, passeur d’histoires immobilières · 7 rue Henri Weil, 25000 Besançon · <a href="${TEL_LIEN}">${TEL}</a> · <a href="mailto:contact@marli-immobilier.com">contact@marli-immobilier.com</a></p>
     <p><a href="${SITE}/honoraires">Honoraires</a> · <a href="${SITE}/mentions-legales">Mentions légales</a></p>
@@ -413,7 +410,7 @@ export function pageSecteur(s, biens) {
 // ---------- Nos biens vendus, par secteur
 const DANS = {
   besancon: 'à Besançon et dans le Grand Besançon',
-  'maiche-haut-doubs': 'à Maîche et dans le Haut-Doubs',
+  'haut-doubs': 'dans le Haut-Doubs',
   'haute-saone': 'en Haute-Saône',
   jura: 'dans le Jura',
 };
@@ -456,7 +453,7 @@ export function pageVendus(biens) {
         ${nbApparts ? `<div><strong>${nbApparts}</strong><span class="etiquette">appartements</span></div>` : ''}
         ${nbMaisons ? `<div><strong>${nbMaisons}</strong><span class="etiquette">maisons</span></div>` : ''}
       </div>
-      <p>Appartements du centre de Besançon, maisons de famille, immeubles de rapport à Maîche et à Gray, locaux commerciaux : chaque bien ci-dessous a trouvé ses nouveaux propriétaires avec Marli Immobilier. Tous ont été présentés de la même façon, par leur histoire, avec des photos soignées et une seule interlocutrice du début à la fin.</p>
+      <p>Appartements du centre de Besançon, maisons de famille, immeubles de rapport dans le Haut-Doubs et à Gray, locaux commerciaux : chaque bien ci-dessous a trouvé ses nouveaux propriétaires avec Marli Immobilier. Tous ont été présentés de la même façon, par leur histoire, avec des photos soignées et une seule interlocutrice du début à la fin.</p>
       <div class="boutons">
         <a class="bouton plein" href="${SITE}/immobilier/estimation-besancon">Faire estimer mon bien</a>
         <a class="bouton" href="${TEL_LIEN}">${TEL}</a>
@@ -477,8 +474,8 @@ export function pageVendus(biens) {
   ${blocFaq(faq)}`;
   return gabarit({
     url,
-    title: `Nos ${vendus.length} biens vendus à Besançon, Maîche et en Franche-Comté | Marli Immobilier`,
-    description: `${vendus.length} appartements, maisons et immeubles vendus par Marli Immobilier à Besançon, Maîche, Gray et en Franche-Comté. Découvrez leurs histoires et faites estimer votre bien.`,
+    title: `Nos ${vendus.length} biens vendus à Besançon et en Franche-Comté | Marli Immobilier`,
+    description: `${vendus.length} appartements, maisons et immeubles vendus par Marli Immobilier à Besançon, dans le Doubs, en Haute-Saône et en Franche-Comté. Découvrez leurs histoires et faites estimer votre bien.`,
     h1: 'Nos biens vendus',
     etiquette: 'Les histoires déjà écrites',
     accroche: 'Chaque vente est une histoire qui se transmet. Voici celles que nous avons déjà écrites.',
@@ -510,7 +507,7 @@ const blocFormulaire = (villeDefaut = '', titre = 'Parlez-nous de votre bien') =
         <p class="retour" id="retour" hidden></p>
       </form>
       <p>Vous préférez parler ? Appelez Néné Mar au <a href="${TEL_LIEN}">${TEL}</a>.</p>
-      <p>Envie d’un premier ordre de grandeur ? <a href="${SITE}/immobilier/combien-vaut-mon-bien">Estimez votre bien en ligne</a> ou consultez les <a href="${SITE}/immobilier/prix-immobilier-${villeDefaut === 'Maîche' ? 'maiche' : 'besancon'}">prix de l’immobilier à ${villeDefaut === 'Maîche' ? 'Maîche' : 'Besançon'}</a>.</p>
+      <p>Envie d’un premier ordre de grandeur ? <a href="${SITE}/immobilier/combien-vaut-mon-bien">Estimez votre bien en ligne</a> ou consultez les <a href="${SITE}/immobilier/prix-immobilier-besancon">prix de l’immobilier à Besançon</a>.</p>
     </div>
   </section>`;
 const scriptFormulaire = (libelle) => `<script>
@@ -607,7 +604,6 @@ export function pageEstimation(p, biens) {
 // ---------- Prix de l'immobilier (données DVF) et outil « Combien vaut mon bien ? »
 export const PAGES_PRIX = [
   { slug: 'prix-immobilier-besancon', secteur: 'besancon', code: '25056', ville: 'Besançon', estimation: 'estimation-besancon', voisinesTitre: 'Les communes du Grand Besançon' },
-  { slug: 'prix-immobilier-maiche', secteur: 'maiche-haut-doubs', code: '25356', ville: 'Maîche', estimation: 'estimation-maiche', voisinesTitre: 'Les communes du Haut-Doubs' },
 ];
 export const PAGE_OUTIL = 'combien-vaut-mon-bien';
 
@@ -788,7 +784,7 @@ export function pageOutil(prix) {
 
   <section>
     <div class="lecture"><p class="note">Source des prix : ${esc(prix.source)}, ventes ${`de ${moisAnnee(prix.periode.debut)} à ${moisAnnee(prix.periode.fin)}`}. Calcul Marli Immobilier.</p>
-    <p class="note">Voir aussi : <a href="${SITE}/immobilier/prix-immobilier-besancon">prix de l’immobilier à Besançon</a> · <a href="${SITE}/immobilier/prix-immobilier-maiche">prix de l’immobilier à Maîche</a></p></div>
+    <p class="note">Voir aussi : <a href="${SITE}/immobilier/prix-immobilier-besancon">prix de l’immobilier à Besançon</a></p></div>
   </section>`;
   const script = `<script>
   (function () {
@@ -863,7 +859,7 @@ export function pageOutil(prix) {
   return gabarit({
     url,
     title: 'Combien vaut mon bien ? Estimation immobilière en ligne gratuite | Marli Immobilier',
-    description: 'Estimez en ligne le prix de votre appartement ou de votre maison à Besançon, Maîche, dans le Doubs, la Haute-Saône ou le Jura, d’après les ventes notariales récentes. Gratuit et immédiat.',
+    description: 'Estimez en ligne le prix de votre appartement ou de votre maison à Besançon, dans le Doubs, la Haute-Saône ou le Jura, d’après les ventes notariales récentes. Gratuit et immédiat.',
     h1: 'Combien vaut mon bien ?',
     etiquette: 'Estimation en ligne, gratuite',
     accroche: 'Une première fourchette de prix en quelques secondes, d’après les ventes réelles autour de chez vous.',
@@ -907,7 +903,7 @@ export function pageSuccession(biens) {
   const corps = `<section>
     <div class="lecture">
       <p>Vendre la maison ou l’appartement d’un parent disparu ne ressemble à aucune autre vente. Il y a les démarches avec le notaire, l’accord entre héritiers, les délais fiscaux, et tout ce que le lieu porte de souvenirs. Cette page rassemble l’essentiel à savoir, dans l’ordre où les choses se présentent.</p>
-      <p>Chez Marli Immobilier, nous accompagnons des familles dans ce moment, à Besançon, à Maîche, dans le Doubs, en Haute-Saône et dans le Jura. Néné Mar prend le temps d’écouter, d’expliquer, et de proposer un prix juste qui met tout le monde d’accord.</p>
+      <p>Chez Marli Immobilier, nous accompagnons des familles dans ce moment, à Besançon, dans le Doubs, en Haute-Saône et dans le Jura. Néné Mar prend le temps d’écouter, d’expliquer, et de proposer un prix juste qui met tout le monde d’accord.</p>
     </div>
   </section>
 
