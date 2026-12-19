@@ -361,7 +361,7 @@ export function pageSecteur(s, biens) {
     faqLd(s.faq),
     agence(s.nom.replace(/^(le|la) /, '')),
   ];
-  const vendusTexte = vendus.length > 1 ? `${vendus.length} biens déjà vendus par Marli Immobilier dans ce secteur` : 'Déjà vendus par Marli Immobilier';
+  const vendusTexte = 'Déjà vendus par Marli Immobilier dans ce secteur';
   const estimation = PAGES_VENDEURS.find((p) => p.secteur === s.slug);
   const corps = `<section>
     <div class="lecture">
@@ -426,9 +426,6 @@ export function pageVendus(biens) {
   }
   const reste = vendus.filter((b) => !deja.has(b.ref));
   if (reste.length) groupes.push({ nom: 'ailleurs en Franche-Comté', court: 'Franche-Comté', slug: 'ailleurs', liste: reste });
-  const types = (re) => vendus.filter((b) => re.test(norm(b.caracteristiques))).length;
-  const nbApparts = types(/^\s*appartement/);
-  const nbMaisons = types(/^\s*maison/);
   const image = imageDe(vendus, `${SITE}/immobilier/besancon.jpg`);
   const faq = [
     ['Pourquoi publier les biens vendus ?', 'Parce qu’une vente réussie est la meilleure preuve de savoir-faire. Chaque bien présenté ici a été estimé, raconté, visité et vendu avec Marli Immobilier.'],
@@ -448,11 +445,6 @@ export function pageVendus(biens) {
   ];
   const corps = `<section>
     <div class="lecture">
-      <div class="chiffres">
-        <div><strong>${vendus.length}</strong><span class="etiquette">biens vendus</span></div>
-        ${nbApparts ? `<div><strong>${nbApparts}</strong><span class="etiquette">appartements</span></div>` : ''}
-        ${nbMaisons ? `<div><strong>${nbMaisons}</strong><span class="etiquette">maisons</span></div>` : ''}
-      </div>
       <p>Appartements du centre de Besançon, maisons de famille, immeubles de rapport dans le Haut-Doubs et à Gray, locaux commerciaux : chaque bien ci-dessous a trouvé ses nouveaux propriétaires avec Marli Immobilier. Tous ont été présentés de la même façon, par leur histoire, avec des photos soignées et une seule interlocutrice du début à la fin.</p>
       <div class="boutons">
         <a class="bouton plein" href="${SITE}/immobilier/estimation-besancon">Faire estimer mon bien</a>
@@ -462,7 +454,7 @@ export function pageVendus(biens) {
   </section>
 
   ${groupes.map((g) => `<section class="vendus">
-    <span class="etiquette">${g.liste.length} bien${g.liste.length > 1 ? 's' : ''} vendu${g.liste.length > 1 ? 's' : ''}</span>
+    <span class="etiquette">Les histoires déjà écrites</span>
     <h2>Vendus ${esc(DANS[g.slug] || 'ailleurs en Franche-Comté')}</h2>
     <div class="grille">
       ${g.liste.map(carte).join('\n      ')}
@@ -474,8 +466,8 @@ export function pageVendus(biens) {
   ${blocFaq(faq)}`;
   return gabarit({
     url,
-    title: `Nos ${vendus.length} biens vendus à Besançon et en Franche-Comté | Marli Immobilier`,
-    description: `${vendus.length} appartements, maisons et immeubles vendus par Marli Immobilier à Besançon, dans le Doubs, en Haute-Saône et en Franche-Comté. Découvrez leurs histoires et faites estimer votre bien.`,
+    title: 'Nos biens vendus à Besançon et en Franche-Comté | Marli Immobilier',
+    description: `Des dizaines d’appartements, de maisons et d’immeubles vendus par Marli Immobilier à Besançon, dans le Doubs, en Haute-Saône et en Franche-Comté. Découvrez leurs histoires et faites estimer votre bien.`,
     h1: 'Nos biens vendus',
     etiquette: 'Les histoires déjà écrites',
     accroche: 'Chaque vente est une histoire qui se transmet. Voici celles que nous avons déjà écrites.',
@@ -555,7 +547,7 @@ export function pageEstimation(p, biens) {
   const corps = `<section>
     <div class="lecture">
       <p>Vous pensez à vendre ${esc(p.zone)} ? Avant de fixer un prix, il faut connaître la valeur réelle de votre bien sur le marché d’aujourd’hui. Néné Mar se déplace, visite votre bien et vous remet une estimation argumentée, offerte et sans engagement.</p>
-      ${vendus.length ? `<p>Marli Immobilier a déjà vendu ${vendus.length} bien${vendus.length > 1 ? 's' : ''} dans ce secteur. Votre estimation s’appuie sur ces ventes, sur les ventes récentes enregistrées par les notaires et sur ce qui rend votre bien unique.</p>` : ''}
+      ${vendus.length ? `<p>Marli Immobilier a déjà vendu des biens dans ce secteur. Votre estimation s’appuie sur ces ventes, sur les ventes récentes enregistrées par les notaires et sur ce qui rend votre bien unique.</p>` : ''}
     </div>
   </section>
 
@@ -948,7 +940,7 @@ export function pageSuccession(biens) {
         <li><strong>Des visites sans vous</strong>Si vous habitez loin, nous gardons les clés, organisons les diagnostics et les visites, et vous rendons compte de chacune.</li>
         <li><strong>Le bien raconté avec respect</strong>Chaque maison a une histoire. Nous la présentons avec soin, pour que les acquéreurs la poursuivent.</li>
       </ol>
-      ${vendus.length ? `<p>Marli Immobilier a déjà vendu ${vendus.length} biens en Franche-Comté. <a href="${SITE}/immobilier/biens-vendus">Découvrir nos ventes</a>.</p>` : ''}
+      ${vendus.length ? `<p>Marli Immobilier a déjà vendu des dizaines de biens en Franche-Comté. <a href="${SITE}/immobilier/biens-vendus">Découvrir nos ventes</a>.</p>` : ''}
     </div>
   </section>
 
