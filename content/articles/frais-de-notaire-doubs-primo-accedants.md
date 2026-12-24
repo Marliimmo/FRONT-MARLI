@@ -2,7 +2,7 @@
 titre: "Frais de notaire dans le Doubs : ce que vous payez vraiment, et comment les alléger"
 description: "Frais de notaire à Besançon et dans le Doubs : droits de mutation à 5 %, taux réduit pour les primo-accédants, logement neuf, mobilier, remise. Les règles à connaître avant d'acheter."
 extrait: "Depuis le 1er mai 2025, acheter un logement ancien dans le Doubs coûte un peu plus cher en taxes. Les primo-accédants échappent pourtant à la hausse. Voici comment se calculent les frais de notaire, et ce qui permet de les réduire."
-date: 2026-12-25
+date: 2026-12-29
 image: frais-de-notaire-doubs-primo-accedants.jpg
 slug: frais-de-notaire-doubs-primo-accedants
 categorie: "Acheter · Fiscalité · Conseil"
